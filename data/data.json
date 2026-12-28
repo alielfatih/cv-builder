@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.1.0",
+  "meta": {
+    "presetId": "software-cv",
+    "updatedAt": "2026-12-28",
+    "paperSize": "a4",
+    "cvFont": "sans",
+    "accentColor": "teal",
+    "density": "standard",
+    "headerAlign": "left",
+    "contactSep": "•",
+    "showPageNumbers": false
+  },
+  "profile": {
+    "fullName": "Alex Morgan",
+    "shortName": "AM",
+    "headline": "Full-Stack Developer & Clinical Informatics Specialist",
+    "tagline": "Building reliable, human-centered web software.",
+    "summary": "Results-driven developer with experience in Python, Django, JavaScript, and responsive UI engineering. Focused on clean modular architecture, accessible interfaces, and practical software tools.",
+    "cvSummary": "Results-driven developer with experience in Python, Django, JavaScript, and responsive UI engineering. Focused on clean modular architecture, accessible interfaces, and practical software tools.",
+    "location": "Remote / Worldwide",
+    "availability": {
+      "status": "available",
+      "label": "Open to opportunities",
+      "details": ""
+    },
+    "contact": {
+      "email": "alex.morgan@example.com",
+      "phone": "+1 555 010 2030",
+      "website": "https://example.com",
+      "github": "https://github.com/example",
+      "linkedin": "https://linkedin.com/in/example",
+      "telegram": "",
+      "telegramUrl": ""
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-exp",
+      "type": "entries",
+      "title": "WORK EXPERIENCE",
+      "category": "experience",
+      "visible": true,
+      "entries": [
+        {
+          "id": "exp-1",
+          "title": "Software Developer",
+          "organization": "Open Health Lab",
+          "location": "Remote",
+          "startDate": "Jan 2024",
+          "endDate": "Present",
+          "subtitle": "Full-Time",
+          "url": "",
+          "bullets": [
+            "Built modular Python and Django APIs serving structured educational content to over 5,000 monthly learners.",
+            "Improved page load performance by 40% through semantic HTML, lean CSS tokens, and zero-dependency client scripts."
+          ],
+          "tags": ["Python", "Django", "REST API"]
+        }
+      ]
+    },
+    {
+      "id": "sec-edu",
+      "type": "entries",
+      "title": "EDUCATION",
+      "category": "education",
+      "visible": true,
+      "entries": [
+        {
+          "id": "edu-1",
+          "title": "B.Sc. in Computer Science",
+          "organization": "State University",
+          "location": "City, Country",
+          "startDate": "2020",
+          "endDate": "2024",
+          "subtitle": "Honors",
+          "url": "",
+          "bullets": [
+            "Coursework in Data Structures, Algorithms, Database Systems, and Human-Computer Interaction."
+          ],
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "sec-skills",
+      "type": "skills",
+      "title": "TECHNICAL SKILLS",
+      "category": "skills",
+      "visible": true,
+      "entries": [
+        {
+          "id": "sk-1",
+          "title": "Backend & Languages",
+          "items": ["Python", "Django", "Flask", "SQL", "JavaScript"]
+        },
+        {
+          "id": "sk-2",
+          "title": "Frontend & Tooling",
+          "items": ["HTML5", "CSS3", "Responsive Design", "Git", "GitHub Pages"]
+        }
+      ]
+    },
+    {
+      "id": "sec-lang",
+      "type": "skills",
+      "title": "LANGUAGES",
+      "category": "languages",
+      "visible": true,
+      "entries": [
+        {
+          "id": "ln-1",
+          "title": "Proficiency",
+          "items": ["English (Fluent)", "Arabic (Native)"]
+        }
+      ]
+    }
+  ]
+}

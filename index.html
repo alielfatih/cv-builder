@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATS CV Builder — Standalone Resume &amp; CV Studio</title>
+    <meta name="description" content="Build, view, parse, and export strictly ATS-compatible CVs in the browser with zero backend." />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("ae_theme_pref");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ae_lang_pref") || "en";
+          if (l !== "ar" && l !== "en") l = "en";
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/tokens.css?v=5" />
+    <link rel="stylesheet" href="./css/base.css?v=5" />
+    <link rel="stylesheet" href="./css/cv.css?v=5" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="./assets/favicon.svg" alt="" width="36" height="36" />
+          </span>
+          <span class="brand-meta">
+            <span data-i18n="brand.name">CV Builder</span>
+            <span class="brand-sub" data-i18n="brand.subCv">ATS CV Builder</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" data-site-nav aria-label="Primary">
+          <a class="nav-link is-active" href="./" data-i18n="nav.home">Hub</a>
+          <a class="nav-link" href="./cv-editor/" data-i18n="nav.cvBuilder">CV Builder</a>
+          <a class="nav-link" href="./cv/" data-i18n="nav.cvViewer">CV Viewer</a>
+          <a class="nav-link" href="./cv-parser/" data-i18n="nav.cvParser">CV Parser</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language to Arabic">عربي</button>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+            <span data-theme-icon></span>
+          </button>
+          <a class="btn btn-primary btn-sm btn-cv-cta" href="./cv-editor/" data-i18n="nav.openBuilder">Open Builder</a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container cv-page-shell">
+      <section class="hub-hero">
+        <img class="hub-logo" src="./assets/favicon.svg" alt="ATS CV Builder Logo" width="72" height="72" />
+        <span class="eyebrow" style="margin-bottom:0.8rem;" data-i18n="studio.eyebrow">Dynamic ATS CV Studio</span>
+        <h1 data-i18n="studio.title">One JSON store. Every profession. True ATS PDFs.</h1>
+        <p data-i18n="studio.desc">
+          A standalone, browser-only CV builder designed for medical, engineering, and academic careers. Manage multiple named drafts, customize ATS-safe layouts, export selectable PDFs, and re-import them losslessly.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+          <a class="btn btn-primary btn-lg" href="./cv-editor/" data-i18n="studio.createOwn">Create Your Own CV</a>
+          <a class="btn btn-secondary btn-lg" href="./cv/" data-i18n="studio.openViewer">Open CV Viewer</a>
+          <a class="btn btn-ghost btn-lg" href="./mycv/" target="_blank" rel="noopener noreferrer" data-i18n="subnav.pureCv">Pure ATS CV ↗</a>
+        </div>
+      </section>
+
+      <section class="hub-grid" aria-label="CV Builder Tools">
+        <a class="hub-card" href="./cv-editor/">
+          <div class="hub-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h2 data-i18n="nav.cvBuilder">CV Builder</h2>
+          <p data-i18n="studio.routeEditor">Flexible section editor with presets, named drafts, drag-reorder, ATS-safe styling, and live JD keyword matching.</p>
+          <span class="mono" style="font-size:0.78rem;color:var(--accent-text);">./cv-editor/ →</span>
+        </a>
+
+        <a class="hub-card" href="./cv/">
+          <div class="hub-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </div>
+          <h2 data-i18n="nav.cvViewer">CV Viewer</h2>
+          <p data-i18n="studio.routeCv">Clean ATS CV viewer with live readiness scoring, typography/density controls, printing, and PDF 1.4 export.</p>
+          <span class="mono" style="font-size:0.78rem;color:var(--accent-text);">./cv/ →</span>
+        </a>
+
+        <a class="hub-card" href="./cv-parser/">
+          <div class="hub-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h2 data-i18n="nav.cvParser">CV Parser</h2>
+          <p data-i18n="studio.routeParser">Client-side lossless PDF round-trip re-import, FlateDecode text extraction, and plain-text CV parsing.</p>
+          <span class="mono" style="font-size:0.78rem;color:var(--accent-text);">./cv-parser/ →</span>
+        </a>
+      </section>
+
+      <section class="hub-features" aria-label="Key capabilities">
+        <div class="hub-feat"><strong>ATS-Safe PDF 1.4</strong><span>Single-column linear reading order with selectable Type1 fonts and clickable links.</span></div>
+        <div class="hub-feat"><strong>Multiple Drafts</strong><span>Keep Medical, Engineering, and Academic versions saved locally side by side.</span></div>
+        <div class="hub-feat"><strong>Flexible Styling</strong><span>Accent palettes, spacing density, header alignment, fonts, and optional page numbers.</span></div>
+        <div class="hub-feat"><strong>100% Private</strong><span>Zero backend or tracking — all data stays inside your browser or exported JSON/PDF.</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:0;">
+          <span>ATS CV Builder — Standalone Open-Source Web App</span>
+          <span style="display:flex;gap:1rem;">
+            <a href="./GUIDE.md">How-To Guide</a>
+            <a href="./API.md">API Docs</a>
+            <a href="../">← Portfolio</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initThemeAndNav } from "./js/theme.js?v=5";
+      initThemeAndNav();
+    </script>
+  </body>
+</html>
