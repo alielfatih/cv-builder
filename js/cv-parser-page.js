@@ -26,7 +26,7 @@ function renderParsedResult(result, fileName = "input") {
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
       <div>
         <div class="mono" style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">Source: ${escapeHtml(fileName)}</div>
-        <h3 style="font-size:1.12rem;margin-top:0.15rem;">${escapeHtml(d.profile?.fullName || "Parsed CV")}</h3>
+        <h3 style="font-size:1.12rem;margin-top:0.15rem;">${escapeHtml(d.profile?.fullName || "Imported CV")}</h3>
       </div>
       <span class="badge ${isExact ? "badge-success" : "badge-warning"}">
         ${escapeHtml(isExact ? t("parser.lossless") : t("parser.heuristic"))}
@@ -56,10 +56,10 @@ function renderParsedResult(result, fileName = "input") {
         .map(
           (s) => `<div class="parsed-section-pill">
             <strong>${escapeHtml(s.title)}</strong>
-            <span class="badge mono">${escapeHtml(s.type)} · ${s.entries?.length ?? s.items?.length ?? (s.text ? 1 : 0)}</span>
+            <span class="badge mono">${escapeHtml(t(`editor.type.${s.type}`))} · ${s.entries?.length ?? s.items?.length ?? (s.text ? 1 : 0)}</span>
           </div>`
         )
-        .join("") || `<p style="font-size:0.84rem;color:var(--text-muted);">No sections detected yet.</p>`}
+        .join("") || `<p style="font-size:0.84rem;color:var(--text-muted);">No sections found yet.</p>`}
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
@@ -71,7 +71,7 @@ function renderParsedResult(result, fileName = "input") {
 
     <div>
       <div class="ats-group-label">${escapeHtml(t("parser.extractedText"))}</div>
-      <div class="raw-text-box">${escapeHtml(result.rawText || "(No raw text)")}</div>
+      <div class="raw-text-box">${escapeHtml(result.rawText || "(No text to preview)")}</div>
     </div>
   `;
 
@@ -85,11 +85,11 @@ function renderParsedResult(result, fileName = "input") {
   });
   document.getElementById("reexport-pdf-btn")?.addEventListener("click", () => {
     const res = downloadAtsPdf(parsedResult.data);
-    showToast(`Re-exported ${res.filename}`, "success");
+    showToast(`Downloaded ${res.filename}`, "success");
   });
   document.getElementById("download-parsed-json-btn")?.addEventListener("click", () => {
-    exportJsonDownload(parsedResult.data, "parsed-cv-data.json");
-    showToast("Downloaded parsed JSON", "success");
+    exportJsonDownload(parsedResult.data, "cv-backup.json");
+    showToast("Backup file saved", "success");
   });
 
   if (previewSec && previewWrap) {
@@ -102,7 +102,7 @@ function showParseError(msg) {
   const out = document.getElementById("parsed-output");
   if (!out) return;
   out.innerHTML = `<div style="padding:1rem;border-radius:var(--radius-sm);background:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);font-size:0.9rem;">
-    <strong>Could not parse input:</strong> ${escapeHtml(msg)}
+    <strong>Couldn't read this file:</strong> ${escapeHtml(msg)}
   </div>`;
   showToast(msg, "error");
 }
@@ -118,7 +118,7 @@ async function handleFile(file) {
         { mode: "exact-json", data: normalizeCvData(data), rawText: text.slice(0, 4000), warnings: [] },
         file.name
       );
-      showToast(`Imported ${file.name} losslessly`, "success");
+      showToast(`Opened ${file.name} with all details`, "success");
       return;
     }
     const buf = await file.arrayBuffer();
@@ -126,13 +126,13 @@ async function handleFile(file) {
     renderParsedResult(res, file.name);
     showToast(
       res.mode === "exact-json"
-        ? "Restored CV losslessly from PDF metadata!"
-        : "Extracted text & reconstructed CV sections",
+        ? "Your CV reopened with every detail intact!"
+        : "CV text imported — please double-check the details",
       "success"
     );
   } catch (err) {
     console.error(err);
-    showParseError(err.message || "Unexpected error while reading file.");
+    showParseError(err.message || "Something went wrong while reading this file.");
   }
 }
 
@@ -170,24 +170,24 @@ function init() {
     const raw = document.getElementById("raw-text-input")?.value || "";
     try {
       const res = parseTextOrJson(raw);
-      renderParsedResult(res, "Pasted Content");
-      showToast("Parsed content successfully", "success");
+      renderParsedResult(res, "Pasted Text");
+      showToast("CV text imported successfully", "success");
     } catch (err) {
-      showParseError(err.message || "Invalid text or JSON input.");
+      showParseError(err.message || "We couldn't read that text. Please check what you pasted and try again.");
     }
   });
 
-  // Live Round-Trip Demo: Export published CV to PDF bytes in memory -> Re-parse with parsePdfBuffer!
+  // Try with Example CV: generate PDF in memory and reopen it so users can see the import flow
   document.getElementById("test-roundtrip-btn")?.addEventListener("click", async () => {
     try {
       const data = await fetchCanonicalData();
       const pdf = generateAtsPdf(data);
       const res = await parsePdfBuffer(pdf.bytes.buffer);
-      renderParsedResult(res, `Round-Trip Demo (${pdf.filename})`);
-      showToast(`Verified: Generated ${pdf.pageCount}-page PDF (${pdf.bytes.length} bytes) & re-parsed cleanly!`, "success");
+      renderParsedResult(res, "Example CV");
+      showToast(`Example CV imported (${pdf.pageCount} page${pdf.pageCount > 1 ? "s" : ""}) — ready to edit!`, "success");
     } catch (err) {
       console.error(err);
-      showParseError(err.message || "Round-trip demo failed.");
+      showParseError(err.message || "Couldn't load the example CV.");
     }
   });
 

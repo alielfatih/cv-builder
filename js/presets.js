@@ -357,7 +357,7 @@ export const CV_PRESETS = [
     id: "medical-cv",
     name: "Medical / Clinical CV",
     tag: "Healthcare",
-    description: "Structured for medical students, interns, and physicians: Education, Clinical Rotations, Licenses, Board Certifications, Research & Publications, Skills.",
+    description: "Made for medical students, interns, and doctors: Education, Clinical Rotations, Licenses, Certifications, Publications, and Skills.",
     build(currentData) {
       const p = currentData?.profile || {};
       return {
@@ -414,9 +414,9 @@ export const CV_PRESETS = [
   },
   {
     id: "software-cv",
-    name: "Software / HealthTech CV",
-    tag: "Engineering",
-    description: "Tailored for Python/Django developers and HealthTech engineers: Experience, Selected Projects, Technical Skills, Education.",
+    name: "Software & Tech CV",
+    tag: "Technology",
+    description: "Great for developers, engineers, and IT roles: Experience, Projects, Technical Skills, and Education.",
     build(currentData) {
       const p = currentData?.profile || {};
       return {
@@ -475,7 +475,7 @@ export const CV_PRESETS = [
               },
               {
                 id: uid("proj"),
-                title: "Portfolio & Dynamic ATS CV Studio",
+                title: "CV Builder — Resume & CV Maker",
                 organization: "Open Source / GitHub Pages",
                 location: "Remote",
                 startDate: "2026",
@@ -483,9 +483,9 @@ export const CV_PRESETS = [
                 subtitle: "Creator & Developer",
                 url: "https://alielfatih.github.io/cv/",
                 bullets: [
-                  "Architected a single-source JSON portfolio and ATS-compliant CV builder with client-side PDF export and round-trip import."
+                  "Built a private, browser-based CV builder with live preview, clean PDF download, and easy re-import for future updates."
                 ],
-                tags: ["JavaScript", "JSON Schema", "PDF 1.4"]
+                tags: ["JavaScript", "Web App", "PDF"]
               }
             ]
           },
@@ -510,7 +510,7 @@ export const CV_PRESETS = [
     id: "academic-cv",
     name: "Academic / Research CV",
     tag: "Academia",
-    description: "Built for fellowships, research labs, and graduate applications: Education, Research & Publications, Teaching/Projects, Awards, Skills.",
+    description: "Built for fellowships, research labs, and graduate school: Education, Research & Publications, Projects, Awards, and Skills.",
     build(currentData) {
       const p = currentData?.profile || {};
       return {
@@ -542,9 +542,9 @@ export const CV_PRESETS = [
   },
   {
     id: "blank-cv",
-    name: "Blank / Custom CV",
+    name: "Simple Blank CV",
     tag: "Flexible",
-    description: "Start from a minimal ATS-friendly skeleton and add only the sections your profession requires.",
+    description: "Start with a simple, clean layout and add only the sections you need.",
     build(currentData) {
       const p = currentData?.profile || {};
       return {

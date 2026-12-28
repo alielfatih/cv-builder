@@ -89,7 +89,7 @@ function renderViewer() {
     else srcEl.textContent = t("cv.sourceOwner", { date: rawDate });
   }
 
-  document.title = `${state?.profile?.fullName || "CV"} — ATS CV Viewer`;
+  document.title = `${state?.profile?.fullName || "CV"} — Preview CV`;
   syncMetaControls();
 
   // ATS Readiness analysis
@@ -142,7 +142,7 @@ function renderViewer() {
         url.searchParams.set("source", "draft");
         window.history.replaceState({}, "", url.toString());
         renderViewer();
-        showToast(`Loaded "${t(`preset.${preset.id}.name`)}" into your draft`, "success");
+        showToast(`Switched to "${t(`preset.${preset.id}.name`)}"`, "success");
       });
     });
   }
@@ -186,10 +186,10 @@ async function init() {
     if (!state) return;
     try {
       const res = downloadAtsPdf(state);
-      showToast(`Exported ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""}, ATS-ready)`, "success");
+      showToast(`Downloaded ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""})`, "success");
     } catch (err) {
       console.error(err);
-      showToast(`PDF export failed: ${err.message}`, "error");
+      showToast(`Couldn't create PDF: ${err.message}`, "error");
     }
   });
 
@@ -197,13 +197,13 @@ async function init() {
 
   document.getElementById("download-json-btn")?.addEventListener("click", () => {
     if (!state) return;
-    exportJsonDownload(state, "cv-data.json");
-    showToast("Exported cv-data.json", "success");
+    exportJsonDownload(state, "cv-backup.json");
+    showToast("Backup file saved", "success");
   });
 
   document.getElementById("copy-link-btn")?.addEventListener("click", () => {
     const absolutePureUrl = new URL(pureCvHref(), window.location.href).href;
-    copyToClipboard(absolutePureUrl, "Pure CV link copied");
+    copyToClipboard(absolutePureUrl, "Share link copied");
   });
 
   document.getElementById("viewer-reset-btn")?.addEventListener("click", async () => {
@@ -214,12 +214,12 @@ async function init() {
     url.searchParams.delete("source");
     window.history.replaceState({}, "", url.toString());
     renderViewer();
-    showToast("Showing default sample CV", "success");
+    showToast("Now showing the example CV", "success");
   });
 }
 
 init().catch((err) => {
   console.error(err);
   const c = document.getElementById("cv-viewer-container");
-  if (c) c.innerHTML = `<div style="padding:2rem;color:var(--danger);">Failed to load CV data. Serve this site over HTTP.</div>`;
+  if (c) c.innerHTML = `<div style="padding:2rem;color:var(--danger);">Couldn't load the CV. Please try refreshing the page or opening this tool through a web link.</div>`;
 });

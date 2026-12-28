@@ -48,7 +48,7 @@ async function init() {
     if (paper) paper.classList.add(paperSize === "letter" ? "paper-letter" : "paper-a4");
   } catch (err) {
     console.error("Failed to load CV:", err);
-    root.innerHTML = `<article class="cv-paper"><p>Unable to load CV data.</p></article>`;
+    root.innerHTML = `<article class="cv-paper"><p>Couldn't load your CV right now. Please try refreshing the page.</p></article>`;
   }
 }
 

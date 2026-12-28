@@ -450,7 +450,7 @@ export async function parsePdfBuffer(arrayBuffer) {
   const warnings = [];
 
   if (!latin1.startsWith("%PDF-")) {
-    throw new Error("The selected file does not appear to be a valid PDF document.");
+    throw new Error("This file doesn't look like a valid PDF. Please choose a PDF or backup file.");
   }
 
   // 1. Check for exact embedded JSON state (lossless round-trip)
@@ -462,17 +462,17 @@ export async function parsePdfBuffer(arrayBuffer) {
     return {
       mode: "exact-json",
       data: exact,
-      rawText: rawText || "(Structured JSON restored losslessly from embedded PDF stream.)",
+      rawText: rawText || "(Your CV details were restored completely from this PDF.)",
       warnings: []
     };
   }
 
   // 2. Fallback: parse visible PDF text lines
   if (!lines.length) {
-    throw new Error("No selectable text could be extracted from this PDF. It may be scanned/image-only. Try pasting plain text instead.");
+    throw new Error("We couldn't read any text from this PDF. It may be a scanned image. Try copying and pasting your CV text instead.");
   }
 
-  warnings.push("This PDF did not contain embedded CV Studio metadata, so sections were reconstructed from extracted text. Please review fields in the editor.");
+  warnings.push("This PDF wasn't created with CV Builder, so we organized the text into sections automatically. Please review and adjust any details in the editor.");
   const data = parseRawLinesToCvData(lines);
   return {
     mode: "heuristic-text",
@@ -487,7 +487,7 @@ export async function parsePdfBuffer(arrayBuffer) {
  */
 export function parseTextOrJson(raw) {
   const trimmed = String(raw || "").trim();
-  if (!trimmed) throw new Error("Please paste CV text or JSON content first.");
+  if (!trimmed) throw new Error("Please paste your CV text first.");
   if (trimmed.startsWith("{")) {
     const parsed = JSON.parse(trimmed);
     const data = parsed?.studio === "alielfatih-ats-cv-studio" && parsed.data ? parsed.data : parsed;
@@ -503,6 +503,6 @@ export function parseTextOrJson(raw) {
     mode: "heuristic-text",
     data: parseRawLinesToCvData(lines),
     rawText: trimmed,
-    warnings: ["Parsed from plain text using heading detection. Review dates, roles, and bullets in the editor."]
+    warnings: ["We pulled your text into sections automatically. Please double-check dates, job titles, and bullet points in the editor."]
   };
 }

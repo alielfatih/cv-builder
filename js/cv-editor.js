@@ -540,29 +540,29 @@ function initDraftManager() {
   });
   document.getElementById("draft-save-new-btn")?.addEventListener("click", () => {
     const suggested = state.profile?.headline || state.profile?.fullName || "My CV";
-    const name = window.prompt("Name for this CV draft (e.g. Medical CV, Django Dev CV):", suggested);
+    const name = window.prompt("Give this version a name (e.g. Hospital Job, Marketing CV):", suggested);
     if (!name) return;
     const rec = saveNamedDraft(name, state);
     renderDraftBar();
-    showToast(`Saved draft "${rec.name}"`, "success");
+    showToast(`Saved "${rec.name}"`, "success");
   });
   document.getElementById("draft-rename-btn")?.addEventListener("click", () => {
     const id = getActiveDraftId();
     if (!id) return;
     const cur = listSavedDrafts().find((d) => d.id === id);
-    const name = window.prompt("Rename CV draft:", cur?.name || "");
+    const name = window.prompt("Enter a new name for this version:", cur?.name || "");
     if (!name) return;
     renameNamedDraft(id, name);
     renderDraftBar();
-    showToast(`Renamed draft to "${name}"`, "success");
+    showToast(`Renamed to "${name}"`, "success");
   });
   document.getElementById("draft-delete-btn")?.addEventListener("click", () => {
     const id = getActiveDraftId();
     if (!id) return;
-    if (!window.confirm("Delete this saved draft? Current workspace stays open until cleared.")) return;
+    if (!window.confirm("Delete this saved version? Your current CV will stay open.")) return;
     deleteNamedDraft(id);
     renderDraftBar();
-    showToast("Deleted saved draft", "success");
+    showToast("Saved version deleted", "success");
   });
 }
 
@@ -590,7 +590,7 @@ function renderPresetsGrid() {
       syncProfileInputs();
       commit({ rerenderSections: true });
       modal.classList.remove("is-open");
-      showToast(`Loaded "${t(`preset.${preset.id}.name`)}"`, "success");
+      showToast(`Template "${t(`preset.${preset.id}.name`)}" applied`, "success");
     });
   });
 }
@@ -649,7 +649,7 @@ async function init() {
     const key = document.getElementById("add-section-select")?.value;
     state.sections.push(createSectionFromTemplate(key));
     commit({ rerenderSections: true });
-    showToast("Added new section", "success");
+    showToast("Section added", "success");
   });
 
   document.getElementById("undo-btn")?.addEventListener("click", () => {
@@ -668,15 +668,15 @@ async function init() {
   });
 
   document.getElementById("export-json-btn")?.addEventListener("click", () => {
-    exportJsonDownload(state, "cv-data.json");
-    showToast("Exported cv-data.json", "success");
+    exportJsonDownload(state, "cv-backup.json");
+    showToast("Backup file saved", "success");
   });
   document.getElementById("export-pdf-btn")?.addEventListener("click", () => {
     try {
       const res = downloadAtsPdf(state);
-      showToast(`Exported ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""})`, "success");
+      showToast(`Downloaded ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""})`, "success");
     } catch (err) {
-      showToast(`Export failed: ${err.message}`, "error");
+      showToast(`Couldn't create PDF: ${err.message}`, "error");
     }
   });
 
@@ -685,9 +685,9 @@ async function init() {
       state = await fetchCanonicalData();
       syncProfileInputs();
       commit({ rerenderSections: true });
-      showToast("Loaded sample CV into your draft", "success");
+      showToast("Example CV loaded", "success");
     } catch {
-      showToast("Could not load sample CV", "error");
+      showToast("Couldn't load the example CV", "error");
     }
   });
 
@@ -705,11 +705,11 @@ async function init() {
     renderPreview();
     runJdMatch();
     if (statusEl) statusEl.textContent = t("editor.statusFresh");
-    showToast("Started a fresh blank CV", "success");
+    showToast("Cleared — ready for a fresh CV", "success");
   });
 }
 
 init().catch((err) => {
   console.error(err);
-  showToast("Failed to initialize CV editor", "error");
+  showToast("Something went wrong loading the editor. Please refresh the page.", "error");
 });

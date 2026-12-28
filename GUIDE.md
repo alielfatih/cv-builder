@@ -1,28 +1,47 @@
-# ATS CV Builder — Standalone How-To Guide
+# CV Builder — How-To Guide
 
-`cv-builder/` is a **self-contained, zero-backend** web app for creating, viewing, parsing, and exporting strictly ATS-compatible CVs.
+CV Builder helps you create a clear, job-ready CV in minutes. Everything runs privately inside your browser — no account or uploads to any server.
 
-## Routes
-| Route | Description |
+## Pages at a Glance
+
+| Page | What it's for |
 | --- | --- |
-| `./` | Hub overview linking to Builder, Viewer, Parser, and Pure CV |
-| `./cv-editor/` | Flexible CV editor with named drafts, ATS-safe styling, presets, collapsible sections & JD keyword matcher |
-| `./cv/` | Full ATS CV Viewer with readiness score, styling controls, print & PDF 1.4 export |
-| `./cv-parser/` | Client-side PDF round-trip re-import & plain-text CV parser |
-| `./mycv/` | Pure standalone CV page (append `?source=draft` for your local draft) |
+| **Home** (`./`) | Overview and quick links to all tools |
+| **CV Builder** (`./cv-editor/`) | Write, organize, and style your CV with templates and live preview |
+| **Preview CV** (`./cv/`) | See the finished page, check your CV Readiness Score, print, or download PDF |
+| **Import CV** (`./cv-parser/`) | Upload an existing PDF, open a backup file, or paste your CV text |
+| **Print View** (`./mycv/`) | Clean, full-page view of your CV with no menus or buttons |
 
-## Quick Workflow
-1. Serve locally: `python -m http.server 8000` inside `cv-builder/` (or the parent repo).
-2. Open `/cv-editor/`, load a **Preset** (`Medical`, `Software / HealthTech`, `Academic`, or `Blank`), or type straight in.
-3. Use **Saved Drafts → + Save As New** to maintain separate tailored versions (e.g., *Medical CV* vs *Django Dev CV*).
-4. Adjust **ATS-Safe Styling** (paper size, font, spacing density, left/center header, muted accent color, contact separator, optional page numbers). Every option preserves single-column linear ATS order.
-5. Paste a job description into **Tailor to Job Description** to spot missing keywords before exporting.
-6. Click **Download ATS PDF** to generate a selectable, linear PDF 1.4 file with embedded JSON metadata so you can re-upload it anytime in `/cv-parser/` with zero data loss.
+## Step-by-Step: Creating Your First CV
 
-> **Arabic CVs:** Direct PDF 1.4 export uses standard Type1 WinAnsi fonts (ideal for English/Latin ATS). When Arabic text is detected, the app reminds you to use **Print → Save as PDF** to preserve full Arabic glyph shaping.
+1. Open **CV Builder**.
+2. Click **Use Template** to start with a ready-made layout (*Medical / Clinical CV*, *Software & Tech CV*, *Academic / Research CV*, or *Simple Blank CV*), or just start typing your details.
+3. Fill in your **name, headline, contact links, and summary**. Your work saves automatically in your browser.
+4. Add or remove **CV Sections** as needed. Drag sections by the dots icon (or click **↑ / ↓**) to reorder them. Click **Hide** to keep a section saved without showing it on the CV.
+5. Under **Design & Layout**, adjust page size (`A4` or `US Letter`), font style, spacing, header alignment, accent color, contact divider, and page numbers.
+6. *(Optional)* Paste a job description into **Match with a Job Posting** to see which important words are already in your CV and which ones you might add.
+7. Click **Preview & Download**, review your **CV Readiness Score**, and click **Download PDF**.
 
-## Deploying as Its Own Project
-1. Copy the entire `cv-builder/` folder to a new repository.
-2. Add an empty `.nojekyll` file at the root of the new repo.
-3. Enable GitHub Pages from `main / (root)`.
-4. Replace `data/data.json` with your desired default sample CV.
+## Saving Multiple Versions
+
+Use **Saved Versions** at the top of **CV Builder**:
+- Click **+ Save Copy** to save the current CV under a name (e.g., *Hospital Role*, *Teaching CV*).
+- Switch between saved versions anytime from the dropdown.
+- Click **Save Backup** to download a backup file you can keep on your computer or open later on another device.
+
+## Updating an Existing CV
+
+Go to **Import CV** and choose one of three options:
+- **Drop a PDF created with CV Builder**: your CV reopens with every detail intact.
+- **Drop another text-based PDF or paste text** from Word, Google Docs, or LinkedIn: the app organizes your text into sections automatically so you can review and finish editing.
+- **Try with Example CV**: test how importing works using a built-in example.
+
+> **Tip for Arabic CVs:** To make sure Arabic letters connect properly, click **Print** and choose **Save as PDF**. The direct **Download PDF** button works best for English CVs.
+
+## Hosting Your Own Copy (Optional)
+
+If you want to publish CV Builder online (for example, on GitHub Pages):
+1. Copy this folder into a repository.
+2. Add an empty `.nojekyll` file at the root of the repository.
+3. Turn on GitHub Pages from `main / (root)`.
+4. Edit `data/data.json` if you want to change the default example CV.

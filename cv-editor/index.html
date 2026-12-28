@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CV Builder &amp; Editor — Standalone ATS Studio</title>
-    <meta name="description" content="Flexible, profession-agnostic ATS CV builder supporting multiple drafts, ATS-safe styling, Medical/Engineering/Academic presets, and live JD keyword matching." />
+    <title>Edit Your CV — CV Builder</title>
+    <meta name="description" content="Easily build and customize your CV with ready-made templates, saved versions, live preview, and a job description keyword checker." />
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="../css/cv.css?v=5" />
   </head>
   <body>
-    <a class="skip-link" href="#main" data-i18n="skip.editor">Skip to editor</a>
+    <a class="skip-link" href="#main" data-i18n="skip.editor">Skip to CV editor</a>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -39,15 +39,15 @@
           </span>
           <span class="brand-meta">
             <span data-i18n="brand.name">CV Builder</span>
-            <span class="brand-sub" data-i18n="brand.subCv">ATS CV Builder</span>
+            <span class="brand-sub" data-i18n="brand.subCv">Free Resume &amp; CV Maker</span>
           </span>
         </a>
 
         <nav class="site-nav" data-site-nav aria-label="Primary">
-          <a class="nav-link" href="../" data-i18n="nav.home">Hub</a>
+          <a class="nav-link" href="../" data-i18n="nav.home">Home</a>
           <a class="nav-link is-active" href="../cv-editor/" data-i18n="nav.cvBuilder">CV Builder</a>
-          <a class="nav-link" href="../cv/" data-i18n="nav.cvViewer">CV Viewer</a>
-          <a class="nav-link" href="../cv-parser/" data-i18n="nav.cvParser">CV Parser</a>
+          <a class="nav-link" href="../cv/" data-i18n="nav.cvViewer">Preview CV</a>
+          <a class="nav-link" href="../cv-parser/" data-i18n="nav.cvParser">Import CV</a>
         </nav>
 
         <div class="header-actions">
@@ -55,7 +55,7 @@
           <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
             <span data-theme-icon></span>
           </button>
-          <a class="btn btn-primary btn-sm btn-cv-cta" href="../cv/?source=draft" data-i18n="nav.viewCv">View CV</a>
+          <a class="btn btn-primary btn-sm btn-cv-cta" href="../cv/?source=draft" data-i18n="nav.viewCv">Preview CV</a>
           <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
@@ -66,30 +66,30 @@
     <main id="main" class="container cv-page-shell">
       <div class="cv-toolbar">
         <div class="cv-toolbar-title">
-          <h1 data-i18n="editor.title">Dynamic ATS CV Builder</h1>
-          <div class="cv-toolbar-sub" id="editor-status" data-i18n="editor.statusFresh">Fresh blank workspace — auto-saves your own CV locally in your browser.</div>
+          <h1 data-i18n="editor.title">CV Builder</h1>
+          <div class="cv-toolbar-sub" id="editor-status" data-i18n="editor.statusFresh">Blank CV ready — your changes save automatically in this browser.</div>
         </div>
         <div class="cv-toolbar-actions">
           <button type="button" class="btn btn-sm btn-secondary" id="undo-btn" disabled data-i18n="editor.undo">Undo</button>
           <button type="button" class="btn btn-sm btn-secondary" id="redo-btn" disabled data-i18n="editor.redo">Redo</button>
-          <button type="button" class="btn btn-sm btn-dev" id="open-presets-btn" data-i18n="editor.loadPreset">Load Preset</button>
-          <button type="button" class="btn btn-sm btn-secondary" id="export-json-btn" data-i18n="editor.exportJson">Export JSON</button>
-          <button type="button" class="btn btn-sm btn-primary" id="export-pdf-btn" data-i18n="editor.downloadPdf">Download ATS PDF</button>
+          <button type="button" class="btn btn-sm btn-dev" id="open-presets-btn" data-i18n="editor.loadPreset">Use Template</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="export-json-btn" data-i18n="editor.exportJson">Save Backup</button>
+          <button type="button" class="btn btn-sm btn-primary" id="export-pdf-btn" data-i18n="editor.downloadPdf">Download PDF</button>
         </div>
       </div>
 
       <!-- Named Multi-Draft Bar -->
-      <div class="draft-bar" aria-label="Saved CV drafts">
-        <label for="draft-select" class="field-label" data-i18n="editor.draftsLabel">Saved Drafts</label>
+      <div class="draft-bar" aria-label="Saved CV versions">
+        <label for="draft-select" class="field-label" data-i18n="editor.draftsLabel">Saved Versions</label>
         <select id="draft-select" class="select"></select>
-        <button type="button" class="btn btn-sm btn-secondary" id="draft-save-new-btn" data-i18n="editor.saveAsNew">+ Save As New</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="draft-save-new-btn" data-i18n="editor.saveAsNew">+ Save Copy</button>
         <button type="button" class="btn btn-sm btn-ghost" id="draft-rename-btn" disabled data-i18n="editor.renameDraft">Rename</button>
         <button type="button" class="btn btn-sm btn-danger" id="draft-delete-btn" disabled data-i18n="editor.deleteDraft">Delete</button>
       </div>
 
       <div class="cv-subnav editor-mobile-tabs" role="tablist" aria-label="Editor view mode">
-        <button type="button" class="is-active" data-mobile-tab-btn="edit" data-i18n="editor.tabEdit">Editor</button>
-        <button type="button" data-mobile-tab-btn="preview" data-i18n="editor.tabPreview">Live Preview</button>
+        <button type="button" class="is-active" data-mobile-tab-btn="edit" data-i18n="editor.tabEdit">Edit</button>
+        <button type="button" data-mobile-tab-btn="preview" data-i18n="editor.tabPreview">Preview</button>
       </div>
 
       <div class="editor-layout" id="editor-layout" data-mobile-tab="edit">
@@ -98,8 +98,8 @@
           <!-- Profile Card -->
           <section class="editor-card" aria-labelledby="profile-card-title">
             <div class="editor-card-head">
-              <h2 id="profile-card-title" data-i18n="editor.headerContact">Header &amp; Contact Info</h2>
-              <span class="badge badge-teal" data-i18n="editor.atsStandard">ATS Standard</span>
+              <h2 id="profile-card-title" data-i18n="editor.headerContact">Your Details &amp; Contact Info</h2>
+              <span class="badge badge-teal" data-i18n="editor.atsStandard">Hiring-Friendly</span>
             </div>
             <div class="editor-card-body">
               <div class="form-grid-2">
@@ -108,7 +108,7 @@
                   <input id="f-fullName" class="input" type="text" dir="auto" data-profile="fullName" />
                 </div>
                 <div class="field">
-                  <label for="f-headline" data-i18n="editor.headline">Headline / Title</label>
+                  <label for="f-headline" data-i18n="editor.headline">Job Title / Headline</label>
                   <input id="f-headline" class="input" type="text" dir="auto" data-profile="headline" />
                 </div>
                 <div class="field">
@@ -124,24 +124,24 @@
                   <input id="f-location" class="input" type="text" dir="auto" data-profile="location" />
                 </div>
                 <div class="field">
-                  <label for="f-website" data-i18n="editor.website">Website URL</label>
+                  <label for="f-website" data-i18n="editor.website">Personal Website</label>
                   <input id="f-website" class="input" type="url" dir="ltr" data-contact="website" />
                 </div>
                 <div class="field">
-                  <label for="f-github" data-i18n="editor.github">GitHub URL</label>
+                  <label for="f-github" data-i18n="editor.github">GitHub Profile</label>
                   <input id="f-github" class="input" type="url" dir="ltr" data-contact="github" />
                 </div>
                 <div class="field">
-                  <label for="f-linkedin" data-i18n="editor.linkedin">LinkedIn URL</label>
+                  <label for="f-linkedin" data-i18n="editor.linkedin">LinkedIn Profile</label>
                   <input id="f-linkedin" class="input" type="url" dir="ltr" data-contact="linkedin" />
                 </div>
                 <div class="field">
-                  <label for="f-telegram" data-i18n="editor.telegram">Telegram Handle</label>
+                  <label for="f-telegram" data-i18n="editor.telegram">Telegram Username</label>
                   <input id="f-telegram" class="input" type="text" dir="ltr" data-contact="telegram" placeholder="@username" />
                 </div>
                 <div class="field">
-                  <label for="f-availability" data-i18n="editor.availability">Availability Status</label>
-                  <input id="f-availability" class="input" type="text" dir="auto" data-i18n-placeholder="editor.availabilityPlaceholder" placeholder="e.g. Open to collaborations" />
+                  <label for="f-availability" data-i18n="editor.availability">Availability (optional)</label>
+                  <input id="f-availability" class="input" type="text" dir="auto" data-i18n-placeholder="editor.availabilityPlaceholder" placeholder="e.g. Open to full-time roles" />
                 </div>
               </div>
               <div class="field">
@@ -151,65 +151,65 @@
             </div>
           </section>
 
-          <!-- ATS-Safe Styling Card -->
+          <!-- Design & Layout Card -->
           <section class="editor-card" aria-labelledby="style-card-title">
             <div class="editor-card-head">
-              <h2 id="style-card-title" data-i18n="editor.styleCard">ATS-Safe Styling &amp; Layout</h2>
-              <span class="badge badge-success">Single-Column PDF 1.4</span>
+              <h2 id="style-card-title" data-i18n="editor.styleCard">Design &amp; Layout</h2>
+              <span class="badge badge-success" data-i18n="editor.styleBadge">Clean Single-Column</span>
             </div>
             <div class="editor-card-body">
               <div class="form-grid-2">
                 <div class="field">
-                  <label for="f-paperSize" data-i18n="editor.pdfPaperSize">PDF Paper Size</label>
+                  <label for="f-paperSize" data-i18n="editor.pdfPaperSize">Page Size</label>
                   <select id="f-paperSize" class="select">
-                    <option value="a4" data-i18n="cv.paperA4">A4 (210 × 297 mm)</option>
-                    <option value="letter" data-i18n="cv.paperLetter">US Letter (8.5 × 11 in)</option>
+                    <option value="a4" data-i18n="cv.paperA4">A4 (International)</option>
+                    <option value="letter" data-i18n="cv.paperLetter">US Letter (North America)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="f-cvFont" data-i18n="editor.cvTypography">CV Typography</label>
+                  <label for="f-cvFont" data-i18n="editor.cvTypography">Font Style</label>
                   <select id="f-cvFont" class="select">
-                    <option value="sans" data-i18n="cv.fontSans">Clean Sans (Helvetica / Inter)</option>
-                    <option value="serif" data-i18n="cv.fontSerif">Academic Serif (Times / Georgia)</option>
+                    <option value="sans" data-i18n="cv.fontSans">Modern Clean (Sans-Serif)</option>
+                    <option value="serif" data-i18n="cv.fontSerif">Classic Formal (Serif)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="f-density" data-i18n="cv.density">Spacing Density</label>
+                  <label for="f-density" data-i18n="cv.density">Spacing</label>
                   <select id="f-density" class="select">
-                    <option value="compact" data-i18n="cv.densityCompact">Compact (tight margins)</option>
-                    <option value="standard" data-i18n="cv.densityStandard">Standard (balanced)</option>
-                    <option value="spacious" data-i18n="cv.densitySpacious">Spacious (airy)</option>
+                    <option value="compact" data-i18n="cv.densityCompact">Compact (fits more on a page)</option>
+                    <option value="standard" data-i18n="cv.densityStandard">Balanced (recommended)</option>
+                    <option value="spacious" data-i18n="cv.densitySpacious">Relaxed (extra room)</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="f-headerAlign" data-i18n="cv.headerAlign">Header Alignment</label>
                   <select id="f-headerAlign" class="select">
-                    <option value="left" data-i18n="cv.alignLeft">Left-Aligned (Classic)</option>
-                    <option value="center" data-i18n="cv.alignCenter">Centered (Academic)</option>
+                    <option value="left" data-i18n="cv.alignLeft">Left-aligned (Classic)</option>
+                    <option value="center" data-i18n="cv.alignCenter">Centered (Traditional)</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="f-contactSep" data-i18n="cv.contactSep">Contact Separator</label>
+                  <label for="f-contactSep" data-i18n="cv.contactSep">Contact Divider</label>
                   <select id="f-contactSep" class="select">
-                    <option value="•">Dot (•)</option>
-                    <option value="|">Pipe (|)</option>
-                    <option value="–">Dash (–)</option>
+                    <option value="•" data-i18n="cv.sepDot">Dot (•)</option>
+                    <option value="|" data-i18n="cv.sepPipe">Vertical bar (|)</option>
+                    <option value="–" data-i18n="cv.sepDash">Dash (–)</option>
                   </select>
                 </div>
                 <div class="field" style="justify-content:flex-end;">
                   <label style="display:flex;align-items:center;gap:0.5rem;padding:0.55rem 0;cursor:pointer;">
                     <input type="checkbox" id="f-showPageNumbers" />
-                    <span data-i18n="cv.showPageNums">Show page numbers in PDF</span>
+                    <span data-i18n="cv.showPageNums">Show page numbers</span>
                   </label>
                 </div>
               </div>
               <div class="field">
-                <span class="field-label" data-i18n="cv.accentColor">Accent Color (ATS-Safe)</span>
+                <span class="field-label" data-i18n="cv.accentColor">Accent Color</span>
                 <div class="swatch-row">
-                  <button type="button" class="accent-swatch is-active" style="--swatch:#0f766e;" data-accent-btn="teal">Teal</button>
-                  <button type="button" class="accent-swatch" style="--swatch:#1e3a8a;" data-accent-btn="navy">Navy</button>
-                  <button type="button" class="accent-swatch" style="--swatch:#1f2937;" data-accent-btn="charcoal">Charcoal</button>
-                  <button type="button" class="accent-swatch" style="--swatch:#7f1d1d;" data-accent-btn="burgundy">Burgundy</button>
+                  <button type="button" class="accent-swatch is-active" style="--swatch:#0f766e;" data-accent-btn="teal" data-i18n="cv.colorTeal">Teal</button>
+                  <button type="button" class="accent-swatch" style="--swatch:#1e3a8a;" data-accent-btn="navy" data-i18n="cv.colorNavy">Navy</button>
+                  <button type="button" class="accent-swatch" style="--swatch:#1f2937;" data-accent-btn="charcoal" data-i18n="cv.colorCharcoal">Charcoal</button>
+                  <button type="button" class="accent-swatch" style="--swatch:#7f1d1d;" data-accent-btn="burgundy" data-i18n="cv.colorBurgundy">Burgundy</button>
                 </div>
               </div>
             </div>
@@ -218,19 +218,19 @@
           <!-- Add Section Bar -->
           <section class="editor-card" aria-labelledby="add-sec-title">
             <div class="editor-card-head">
-              <h2 id="add-sec-title" data-i18n="editor.modularSections">Modular Sections</h2>
+              <h2 id="add-sec-title" data-i18n="editor.modularSections">CV Sections</h2>
               <span style="font-size:0.78rem;color:var(--text-muted);" id="section-count-label">0 sections</span>
             </div>
             <div class="editor-card-body">
               <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:flex-end;">
                 <div class="field" style="flex:1 1 240px;">
-                  <label for="add-section-select" data-i18n="editor.addPresetOrCustom">Add a preset or custom section</label>
+                  <label for="add-section-select" data-i18n="editor.addPresetOrCustom">Choose a section to add</label>
                   <select id="add-section-select" class="select"></select>
                 </div>
                 <button type="button" class="btn btn-primary" id="add-section-btn" data-i18n="editor.addSectionBtn">+ Add Section</button>
               </div>
               <p style="font-size:0.8rem;color:var(--text-muted);" data-i18n="editor.dragHint">
-                Drag sections by the grip handle (or use ↑ / ↓) to reorder. Collapse long sections while editing, or hide them without deleting.
+                Drag sections by the dots icon (or use ↑ / ↓) to reorder them. Click Hide to leave a section out of your CV without deleting it.
               </p>
             </div>
           </section>
@@ -240,22 +240,22 @@
 
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.65rem;padding-top:0.5rem;">
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              <a class="btn btn-secondary btn-sm" href="../cv-parser/" data-i18n="editor.importExisting">Import Existing PDF / Text</a>
-              <button type="button" class="btn btn-ghost btn-sm" id="load-sample-btn" data-i18n="editor.loadSampleOwner">Load Sample CV</button>
+              <a class="btn btn-secondary btn-sm" href="../cv-parser/" data-i18n="editor.importExisting">Import from PDF or Text</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="load-sample-btn" data-i18n="editor.loadSampleOwner">Try Example CV</button>
             </div>
-            <button type="button" class="btn btn-danger btn-sm" id="reset-default-btn" data-i18n="editor.clearFresh">Start Fresh (Clear All)</button>
+            <button type="button" class="btn btn-danger btn-sm" id="reset-default-btn" data-i18n="editor.clearFresh">Clear &amp; Start Over</button>
           </div>
         </div>
 
-        <!-- Right Pane: Live ATS Preview + JD Matcher -->
-        <aside class="editor-preview-pane" aria-label="Live ATS CV preview">
+        <!-- Right Pane: Live Preview + Job Match -->
+        <aside class="editor-preview-pane" aria-label="Live CV preview">
           <div class="side-panel" style="margin-bottom:0.75rem;padding:0.8rem 1rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-              <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);" data-i18n="editor.liveAtsScore">Live ATS Score</span>
+              <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);" data-i18n="editor.liveAtsScore">CV Score</span>
               <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
                 <span class="mono tabular" dir="ltr" id="editor-ats-score" style="font-size:1.1rem;font-weight:700;color:var(--accent-text);">--</span>
-                <a class="btn btn-sm btn-ghost" href="../mycv/?source=draft" target="_blank" rel="noopener noreferrer" data-i18n="editor.pureCv">Pure CV ↗</a>
-                <a class="btn btn-sm btn-secondary" href="../cv/?source=draft" data-i18n="editor.fullView">View Your Full CV →</a>
+                <a class="btn btn-sm btn-ghost" href="../mycv/?source=draft" target="_blank" rel="noopener noreferrer" data-i18n="editor.pureCv">Print View ↗</a>
+                <a class="btn btn-sm btn-secondary" href="../cv/?source=draft" data-i18n="editor.fullView">Preview &amp; Download →</a>
               </div>
             </div>
             <p class="ats-note" id="editor-arabic-note" style="margin-top:0.6rem;" hidden></p>
@@ -265,28 +265,28 @@
 
           <div class="jd-match-box">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
-              <span class="field-label" data-i18n="editor.jdTitle">Tailor to Job Description</span>
+              <span class="field-label" data-i18n="editor.jdTitle">Match with a Job Posting</span>
               <span class="mono tabular" id="editor-jd-pct" style="font-size:0.9rem;font-weight:700;color:var(--accent-text);">--</span>
             </div>
-            <textarea id="editor-jd-input" class="textarea" rows="2" style="min-height:60px;font-size:0.82rem;" data-i18n-placeholder="editor.jdPlaceholder" placeholder="Paste keywords or a job posting to check coverage against your CV…"></textarea>
+            <textarea id="editor-jd-input" class="textarea" rows="2" style="min-height:60px;font-size:0.82rem;" data-i18n-placeholder="editor.jdPlaceholder" placeholder="Paste a job description here to see which important words are already in your CV or missing…"></textarea>
             <div id="editor-jd-results"></div>
           </div>
         </aside>
       </div>
     </main>
 
-    <!-- Presets Modal -->
+    <!-- Templates Modal -->
     <div class="modal-backdrop" id="presets-modal" role="dialog" aria-modal="true" aria-labelledby="presets-modal-title">
       <div class="modal-dialog">
         <div class="modal-header">
           <div>
-            <span class="eyebrow" data-i18n="editor.presetEyebrow">Profession Templates</span>
-            <h3 id="presets-modal-title" style="margin-top:0.25rem;font-size:1.3rem;" data-i18n="editor.choosePreset">Choose a CV Preset</h3>
+            <span class="eyebrow" data-i18n="editor.presetEyebrow">Ready-Made Templates</span>
+            <h3 id="presets-modal-title" style="margin-top:0.25rem;font-size:1.3rem;" data-i18n="editor.choosePreset">Choose a Template</h3>
             <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0.25rem;" data-i18n="editor.presetNote">
-              Your contact info is preserved; sections are replaced with the selected profession template (you can Undo anytime).
+              We'll keep your contact details and replace your sections with the template layout. You can click Undo anytime.
             </p>
           </div>
-          <button type="button" class="icon-btn" id="presets-modal-close" aria-label="Close presets">
+          <button type="button" class="icon-btn" id="presets-modal-close" aria-label="Close templates">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>

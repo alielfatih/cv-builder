@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CV PDF &amp; Text Parser — CV Builder</title>
-    <meta name="description" content="Client-side CV PDF parser supporting lossless round-trip re-import, FlateDecode text extraction, and plain text parsing." />
+    <title>Import Your CV — CV Builder</title>
+    <meta name="description" content="Upload an existing CV PDF, a backup file, or paste your CV text to import and edit it privately in your browser." />
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="../css/cv.css?v=5" />
   </head>
   <body>
-    <a class="skip-link" href="#main" data-i18n="skip.parser">Skip to parser</a>
+    <a class="skip-link" href="#main" data-i18n="skip.parser">Skip to CV import</a>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -39,15 +39,15 @@
           </span>
           <span class="brand-meta">
             <span data-i18n="brand.name">CV Builder</span>
-            <span class="brand-sub" data-i18n="brand.subCv">ATS CV Builder</span>
+            <span class="brand-sub" data-i18n="brand.subCv">Free Resume &amp; CV Maker</span>
           </span>
         </a>
 
         <nav class="site-nav" data-site-nav aria-label="Primary">
-          <a class="nav-link" href="../" data-i18n="nav.home">Hub</a>
+          <a class="nav-link" href="../" data-i18n="nav.home">Home</a>
           <a class="nav-link" href="../cv-editor/" data-i18n="nav.cvBuilder">CV Builder</a>
-          <a class="nav-link" href="../cv/" data-i18n="nav.cvViewer">CV Viewer</a>
-          <a class="nav-link is-active" href="../cv-parser/" data-i18n="nav.cvParser">CV Parser</a>
+          <a class="nav-link" href="../cv/" data-i18n="nav.cvViewer">Preview CV</a>
+          <a class="nav-link is-active" href="../cv-parser/" data-i18n="nav.cvParser">Import CV</a>
         </nav>
 
         <div class="header-actions">
@@ -55,7 +55,7 @@
           <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
             <span data-theme-icon></span>
           </button>
-          <a class="btn btn-primary btn-sm btn-cv-cta" href="../cv-editor/" data-i18n="nav.openBuilder">Open Builder</a>
+          <a class="btn btn-primary btn-sm btn-cv-cta" href="../cv-editor/" data-i18n="nav.openBuilder">Create My CV</a>
           <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
@@ -66,23 +66,23 @@
     <main id="main" class="container cv-page-shell">
       <div class="cv-toolbar">
         <div class="cv-toolbar-title">
-          <h1 data-i18n="parser.title">Client-Side PDF &amp; CV Parser</h1>
-          <div class="cv-toolbar-sub" data-i18n="parser.sub">100% browser-based — your PDF never leaves your device. Supports lossless round-trip re-import.</div>
+          <h1 data-i18n="parser.title">Import an Existing CV</h1>
+          <div class="cv-toolbar-sub" data-i18n="parser.sub">Everything happens privately in your browser — your file never leaves your device.</div>
         </div>
         <div class="cv-toolbar-actions">
-          <button type="button" class="btn btn-sm btn-secondary" id="test-roundtrip-btn" data-i18n="parser.demoBtn">Run Live Round-Trip Demo</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="test-roundtrip-btn" data-i18n="parser.demoBtn">Try with Example CV</button>
         </div>
       </div>
 
       <div class="parser-grid">
         <div style="display:flex;flex-direction:column;gap:1.1rem;">
-          <div class="dropzone" id="pdf-dropzone" tabindex="0" role="button" aria-label="Upload PDF or JSON file">
+          <div class="dropzone" id="pdf-dropzone" tabindex="0" role="button" aria-label="Upload PDF or backup file">
             <div class="dropzone-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
-            <h2 style="font-size:1.1rem;margin-bottom:0.3rem;" data-i18n="parser.dropTitle">Drop a PDF or data.json file here</h2>
+            <h2 style="font-size:1.1rem;margin-bottom:0.3rem;" data-i18n="parser.dropTitle">Drop your CV PDF or backup file here</h2>
             <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.9rem;" data-i18n-html="parser.dropDesc">
-              PDFs generated by this site restore <strong>100% losslessly</strong>. Other text-based PDFs use automatic heading &amp; text extraction.
+              PDFs created with this app reopen with <strong>every detail intact</strong>. For other PDFs, we'll automatically pull out your text and sections for you to review.
             </p>
             <span class="btn btn-primary btn-sm" data-i18n="parser.chooseFile">Choose File</span>
             <input type="file" id="pdf-file-input" accept=".pdf,.json,application/pdf,application/json" hidden />
@@ -90,17 +90,17 @@
 
           <section class="editor-card">
             <div class="editor-card-head">
-              <h3 data-i18n="parser.pasteTitle">Or Paste Raw CV Text / JSON</h3>
-              <button type="button" class="btn btn-sm btn-primary" id="parse-text-btn" data-i18n="parser.parseBtn">Parse Content</button>
+              <h3 data-i18n="parser.pasteTitle">Or Paste Your CV Text</h3>
+              <button type="button" class="btn btn-sm btn-primary" id="parse-text-btn" data-i18n="parser.parseBtn">Import Text</button>
             </div>
             <div class="editor-card-body">
               <textarea
                 id="raw-text-input"
-                class="textarea mono"
+                class="textarea"
                 rows="8"
-                style="font-size:0.8rem;"
+                style="font-size:0.84rem;"
                 data-i18n-placeholder="parser.pastePlaceholder"
-                placeholder="Paste plain text from a Word doc / LinkedIn profile, or paste a data.json export…"
+                placeholder="Paste text copied from Word, Google Docs, or LinkedIn — or paste a backup file…"
               ></textarea>
             </div>
           </section>
@@ -108,9 +108,9 @@
 
         <div class="parsed-summary-box" id="parsed-output">
           <div style="text-align:center;padding:2.5rem 1rem;color:var(--text-muted);">
-            <h3 style="font-size:1rem;margin-bottom:0.35rem;color:var(--text-secondary);" data-i18n="parser.waitingTitle">Waiting for input</h3>
+            <h3 style="font-size:1rem;margin-bottom:0.35rem;color:var(--text-secondary);" data-i18n="parser.waitingTitle">Ready when you are</h3>
             <p style="font-size:0.86rem;" data-i18n-html="parser.waitingDesc">
-              Upload a PDF exported from CV Builder, drop a <code>data.json</code> file, paste raw CV text, or click <strong>Run Live Round-Trip Demo</strong> to verify PDF export → re-import end to end.
+              Upload a CV PDF, drop a backup file, paste your CV text on the left, or click <strong>Try with Example CV</strong> to see how it works.
             </p>
           </div>
         </div>
@@ -118,8 +118,8 @@
 
       <section id="parsed-preview-section" style="margin-top:1.75rem;" hidden>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-          <h2 style="font-size:1.15rem;" data-i18n="parser.previewTitle">Reconstructed ATS CV Preview</h2>
-          <span class="badge badge-teal" data-i18n="parser.previewBadge">Ready to edit or re-export</span>
+          <h2 style="font-size:1.15rem;" data-i18n="parser.previewTitle">Imported CV Preview</h2>
+          <span class="badge badge-teal" data-i18n="parser.previewBadge">Ready to edit or download</span>
         </div>
         <div class="cv-paper-wrap" id="parsed-preview-wrap"></div>
       </section>
