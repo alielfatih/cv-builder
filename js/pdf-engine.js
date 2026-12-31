@@ -12,12 +12,12 @@
  * - Lossless embedded JSON attachment ("ats-cv-data.json") for full round-trip re-import
  */
 
-import { formatDateRange, ACCENT_COLORS } from "./store.js?v=9";
-import { getContactItems, detectCvDirection, hasArabicContent } from "./cv-render.js?v=9";
-import { FONT_METRICS } from "./font-metrics.js?v=9";
-import { FONT_METRICS_AR } from "./font-metrics-ar.js?v=9";
-import { AR_TO_LOGICAL } from "./arabic-forms.js?v=9";
-import { hasArabicChars, shapeAndReorderLine } from "./arabic-bidi.js?v=9";
+import { formatDateRange, ACCENT_COLORS } from "./store.js?v=10";
+import { getContactItems, detectCvDirection, hasArabicContent } from "./cv-render.js?v=10";
+import { FONT_METRICS } from "./font-metrics.js?v=10";
+import { FONT_METRICS_AR } from "./font-metrics-ar.js?v=10";
+import { AR_TO_LOGICAL } from "./arabic-forms.js?v=10";
+import { hasArabicChars, shapeAndReorderLine } from "./arabic-bidi.js?v=10";
 
 export const EMBED_FILE_NAME = "ats-cv-data.json";
 export const ATS_MARKER_KEY = "ATSStudioSchema";

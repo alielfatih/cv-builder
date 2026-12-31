@@ -1,12 +1,12 @@
 /**
  * Client-Side PDF & Raw Text CV Parser Page Controller (/cv-parser/)
  */
-import { fetchCanonicalData, openAsNewDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=9";
-import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=9";
-import { generateAtsPdfAsync, downloadAtsPdf } from "./pdf-engine.js?v=9";
-import { renderCvPaperHtml } from "./cv-render.js?v=9";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=9";
-import { t, onLanguageChange } from "./i18n.js?v=9";
+import { fetchCanonicalData, openAsNewDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=10";
+import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=10";
+import { generateAtsPdfAsync, downloadAtsPdf } from "./pdf-engine.js?v=10";
+import { renderCvPaperHtml } from "./cv-render.js?v=10";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=10";
+import { t, onLanguageChange } from "./i18n.js?v=10";
 
 let parsedResult = null;
 

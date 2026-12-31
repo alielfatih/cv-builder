@@ -1,9 +1,9 @@
 /**
  * Shared ATS-Compliant CV HTML Renderer & Readiness Analyzer
  */
-import { escapeHtml, safeUrl } from "./theme.js?v=9";
-import { formatDateRange } from "./store.js?v=9";
-import { t, getLang } from "./i18n.js?v=9";
+import { escapeHtml, safeUrl } from "./theme.js?v=10";
+import { formatDateRange } from "./store.js?v=10";
+import { t, getLang } from "./i18n.js?v=10";
 
 const STANDARD_HEADERS = [
   "summary", "profile", "objective", "education", "experience", "work experience",

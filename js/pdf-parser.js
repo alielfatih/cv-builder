@@ -9,8 +9,8 @@
  * 3. Plain Text Paste Mode: Parses raw CV text directly into structured JSON.
  */
 
-import { normalizeCvData } from "./store.js?v=9";
-import { uid } from "./presets.js?v=9";
+import { normalizeCvData } from "./store.js?v=10";
+import { uid } from "./presets.js?v=10";
 
 function bytesToLatin1(bytes) {
   let out = "";

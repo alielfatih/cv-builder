@@ -22,12 +22,12 @@ import {
   loadNamedDraft,
   deleteNamedDraft,
   renameNamedDraft
-} from "./store.js?v=9";
-import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=9";
-import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=9";
-import { downloadAtsPdf } from "./pdf-engine.js?v=9";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=9";
-import { t, onLanguageChange } from "./i18n.js?v=9";
+} from "./store.js?v=10";
+import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=10";
+import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=10";
+import { downloadAtsPdf } from "./pdf-engine.js?v=10";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=10";
+import { t, onLanguageChange } from "./i18n.js?v=10";
 
 let state = null;
 let history = null;
