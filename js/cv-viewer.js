@@ -4,12 +4,12 @@
  * - Draft (?source=draft): shows the user's active CV draft saved locally
  * - Fixes empty draft switch button bug & wires ATS-safe styling controls
  */
-import { fetchCanonicalData, loadLocalDraft, saveLocalDraft, clearLocalDraft, exportJsonDownload, getDataSource } from "./store.js?v=8";
-import { CV_PRESETS } from "./presets.js?v=8";
-import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=8";
-import { downloadAtsPdf } from "./pdf-engine.js?v=8";
-import { initThemeAndNav, escapeHtml, copyToClipboard, showToast } from "./theme.js?v=8";
-import { t, onLanguageChange } from "./i18n.js?v=8";
+import { fetchCanonicalData, loadLocalDraft, saveLocalDraft, openAsNewDraft, clearLocalDraft, exportJsonDownload, getDataSource } from "./store.js?v=10";
+import { CV_PRESETS } from "./presets.js?v=10";
+import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=10";
+import { downloadAtsPdf } from "./pdf-engine.js?v=10";
+import { initThemeAndNav, escapeHtml, copyToClipboard, showToast } from "./theme.js?v=10";
+import { t, onLanguageChange } from "./i18n.js?v=10";
 
 let state = null;
 let mode = "owner"; // "owner" | "draft" | "imported"
@@ -135,9 +135,14 @@ function renderViewer() {
       btn.addEventListener("click", () => {
         const preset = CV_PRESETS.find((p) => p.id === btn.getAttribute("data-apply-preset"));
         if (!preset) return;
-        const base = isDraftMode() && state ? state : { profile: {}, meta: {} };
+        const base = isDraftMode() && state ? state : loadLocalDraft() || { profile: {}, meta: {} };
         const next = preset.build(base);
-        state = saveLocalDraft({ ...base, ...next }, "local");
+        const saved = openAsNewDraft(`Template: ${t(`preset.${preset.id}.name`)}`, { ...base, ...next });
+        if (!saved) {
+          showToast("Nothing changed: browser storage is full or blocked", "error");
+          return;
+        }
+        state = saved;
         mode = "draft";
         const url = new URL(window.location.href);
         url.searchParams.set("source", "draft");

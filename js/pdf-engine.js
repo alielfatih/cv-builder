@@ -12,12 +12,12 @@
  * - Lossless embedded JSON attachment ("ats-cv-data.json") for full round-trip re-import
  */
 
-import { formatDateRange, ACCENT_COLORS } from "./store.js?v=8";
-import { getContactItems, detectCvDirection, hasArabicContent } from "./cv-render.js?v=8";
-import { FONT_METRICS } from "./font-metrics.js?v=8";
-import { FONT_METRICS_AR } from "./font-metrics-ar.js?v=8";
-import { AR_TO_LOGICAL } from "./arabic-forms.js?v=8";
-import { hasArabicChars, shapeAndReorderLine } from "./arabic-bidi.js?v=8";
+import { formatDateRange, ACCENT_COLORS } from "./store.js?v=10";
+import { getContactItems, detectCvDirection, hasArabicContent } from "./cv-render.js?v=10";
+import { FONT_METRICS } from "./font-metrics.js?v=10";
+import { FONT_METRICS_AR } from "./font-metrics-ar.js?v=10";
+import { AR_TO_LOGICAL } from "./arabic-forms.js?v=10";
+import { hasArabicChars, shapeAndReorderLine } from "./arabic-bidi.js?v=10";
 
 export const EMBED_FILE_NAME = "ats-cv-data.json";
 export const ATS_MARKER_KEY = "ATSStudioSchema";
@@ -1016,7 +1016,7 @@ export function generateAtsPdf(data, injectedFonts = null) {
     studio: "alielfatih-ats-cv-studio",
     schemaVersion: data?.schemaVersion || "1.1.0",
     exportedAt: new Date().toISOString(),
-    data
+    data: publicData(data)
   });
   const encodedPayload = `BASE64:${utf8ToBase64(rawJson)}`;
   objects[5] = `<< /Type /EmbeddedFile /Subtype /application#2Foctet-stream /Length ${encodedPayload.length} >>\nstream\n${encodedPayload}\nendstream`;
@@ -1075,6 +1075,13 @@ export async function generateAtsPdfAsync(data) {
   const needArabic = hasArabicContent(data) || isRtl;
   await preloadPdfFonts(data?.meta?.cvFont === "serif", needArabic);
   return generateAtsPdf(data);
+}
+
+/** Only what the PDF shows goes into the attachment recipients can extract. */
+function publicData(data) {
+  const profile = { ...(data?.profile || {}) };
+  profile.summary = profile.cvSummary || profile.summary || "";
+  return { ...data, profile, sections: (data?.sections || []).filter((s) => s.visible !== false) };
 }
 
 export async function downloadAtsPdf(data) {

@@ -2,7 +2,7 @@
  * Zero-Dependency Arabic Contextual Shaping & BiDi Visual Reordering Module
  * Uses AR_FORMS / AR_LIGS extracted from bundled CVArabic-Regular.ttf.
  */
-import { AR_FORMS, AR_LIGS } from "./arabic-forms.js?v=8";
+import { AR_FORMS, AR_LIGS } from "./arabic-forms.js?v=10";
 
 const ARABIC_CHAR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/;
 const LATIN_CHAR_RE = /[A-Za-z]/;
