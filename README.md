@@ -12,7 +12,7 @@ No account, no sign-up, and your information never leaves your device.
 - **Check against job postings** by pasting a job description to see which keywords are missing.
 - **Download as PDF** in a clean single-column layout that both recruiters and hiring systems can read easily.
 - **Import and update later** by uploading a PDF you created here, a backup file, or pasting text from Word, Google Docs, or LinkedIn.
-- **English & Arabic support** with right-to-left layout and theme toggle (Light / Dark).
+- **English & Arabic (RTL) CVs** — write CVs in English or Arabic with right-to-left layout, a ready-made Arabic template, and direct Arabic PDF download with connected letters and searchable text.
 
 ## Guides
 

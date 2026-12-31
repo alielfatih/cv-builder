@@ -25,6 +25,7 @@ See `data/data.json` for a complete example document.
 | `meta.accentColor` | `"teal" \| "navy" \| "charcoal" \| "burgundy"` | Muted accent palette (body text remains dark) |
 | `meta.density` | `"compact" \| "standard" \| "spacious"` | Controls margins, font size, and line spacing |
 | `meta.headerAlign` | `"left" \| "center"` | Single-column header alignment |
+| `meta.direction` | `"auto" \| "ltr" \| "rtl"` | Auto-detects or forces LTR / RTL layout in preview and PDF |
 | `meta.contactSep` | `"•" \| "\|" \| "–"` | Divider character between contact links |
 | `meta.showPageNumbers` | `boolean` | Adds centered `"Name — Page X of Y"` footer in PDF |
 | `profile` | `object` | `fullName`, `headline`, `cvSummary`, `summary`, `location`, `availability`, `contact` |
@@ -48,14 +49,23 @@ See `data/data.json` for a complete example document.
 - `CV_PRESETS` — `medical-cv`, `software-cv`, `academic-cv`, and `blank-cv`.
 
 ### `js/cv-render.js`
-- `renderCvPaperHtml(data)` — renders single-column, hiring-system-friendly HTML.
+- `renderCvPaperHtml(data)` — renders single-column, hiring-system-friendly HTML (`ltr` or `rtl`).
+- `detectCvDirection(data)` — resolves `"ltr" | "rtl"` from `meta.direction` or content character counts.
 - `getContactItems(profile)` — normalizes contact entries with safe URLs.
 - `hasArabicContent(data)` — detects Arabic Unicode characters.
-- `analyzeCvAts(data)` — returns `{ score: 0..100, checks: [{ status, text }], hasArabic }`.
+- `analyzeCvAts(data)` — returns `{ score: 0..100, checks: [{ status, text }], hasArabic }` (supports English & Arabic standard headings and city/remote location check).
+
+### `js/arabic-forms.js` & `js/arabic-bidi.js`
+- `AR_FORMS`, `AR_LIGS`, `AR_TO_LOGICAL` — contextual shaping & lam-alef ligature tables extracted from `assets/fonts/CVArabic-Regular.ttf`.
+- `shapeArabicLogical(text)` / `shapeAndReorderLine(line, dir)` — shapes connected Arabic forms and reorders mixed Arabic/English/URL/number BiDi lines for PDF rendering.
 
 ### `js/pdf-engine.js`
-- `generateAtsPdf(data)` — pure-JS PDF 1.4 generator returning `{ bytes: Uint8Array, filename, pageCount }`. Uses standard Type1 WinAnsi fonts, clickable `/URI` links, automatic pagination, optional page numbers, and embeds Base64 UTF-8 JSON (`ats-cv-data.json`) for exact re-import.
-- `downloadAtsPdf(data)` — generates and triggers browser PDF download.
+- `preloadPdfFonts(isSerif, needArabic)` — caches subsetted TrueType font binaries from `assets/fonts/`.
+- `generateAtsPdf(data, injectedFonts)` / `generateAtsPdfAsync(data)` — pure-JS PDF 1.4 generator returning `{ bytes, filename, pageCount, embeddedFonts, direction, arabicCidMode }`.
+  - Pure Latin CVs embed subsetted Roboto / STIXGeneral TrueType fonts (`WinAnsiEncoding` + `/ToUnicode`).
+  - Arabic / RTL CVs embed subsetted DejaVuSans as `Type0` / `CIDFontType2` (`Identity-H`) with logical Arabic `/ToUnicode` CMap, `/Lang (ar)`, `/ViewerPreferences << /Direction /R2L /DisplayDocTitle true >>`, and mirrored RTL layout.
+  - Both modes include accessibility tags (`/MarkInfo`, `/StructTreeRoot`, `/ParentTree`, `/Tabs /S`, `BDC`/`EMC`) and embedded Base64 UTF-8 JSON (`ats-cv-data.json`) for exact re-import.
+- `downloadAtsPdf(data)` — async helper that preloads fonts, generates PDF, and triggers browser download.
 
 ### `js/pdf-parser.js`
 - `parsePdfBuffer(arrayBuffer)` — returns `{ mode: "exact-json" | "heuristic-text", data, rawText, warnings }`. Restores embedded CV Builder metadata exactly when present; otherwise decompresses `/FlateDecode` streams via `DecompressionStream` and extracts text lines.

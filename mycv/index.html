@@ -12,8 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/tokens.css?v=5" />
-    <link rel="stylesheet" href="../css/cv.css?v=5" />
+    <link rel="stylesheet" href="../css/tokens.css?v=8" />
+    <link rel="stylesheet" href="../css/cv.css?v=9" />
     <style>
       *, *::before, *::after {
         box-sizing: border-box;
@@ -29,16 +29,20 @@
       .pure-cv-root {
         min-height: 100vh;
         display: flex;
-        justify-content: center;
+        justify-content: safe center;
         padding: 28px 16px;
+        overflow-x: auto;
       }
       .pure-cv-root .cv-paper {
         min-height: auto;
+        flex-shrink: 0;
       }
       .pure-cv-root .cv-paper.paper-letter {
+        width: 816px;
         max-width: 816px;
       }
       .pure-cv-root .cv-paper.paper-a4 {
+        width: 794px;
         max-width: 794px;
       }
       .pure-cv-root h1,
@@ -55,7 +59,11 @@
           padding: 0;
           background: #ffffff;
         }
-        .pure-cv-root .cv-paper {
+        .pure-cv-root .cv-paper,
+        .pure-cv-root .cv-paper.paper-a4,
+        .pure-cv-root .cv-paper.paper-letter {
+          width: 100%;
+          max-width: none;
           box-shadow: none;
           border-radius: 0;
           padding: 24px 20px;
@@ -73,6 +81,6 @@
   </head>
   <body>
     <main class="pure-cv-root" id="pure-cv-root" aria-label="Curriculum Vitae"></main>
-    <script type="module" src="../js/mycv.js?v=5"></script>
+    <script type="module" src="../js/mycv.js?v=8"></script>
   </body>
 </html>

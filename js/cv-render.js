@@ -1,9 +1,9 @@
 /**
  * Shared ATS-Compliant CV HTML Renderer & Readiness Analyzer
  */
-import { escapeHtml, safeUrl } from "./theme.js?v=5";
-import { formatDateRange } from "./store.js?v=5";
-import { t, getLang } from "./i18n.js?v=5";
+import { escapeHtml, safeUrl } from "./theme.js?v=8";
+import { formatDateRange } from "./store.js?v=8";
+import { t, getLang } from "./i18n.js?v=8";
 
 const STANDARD_HEADERS = [
   "summary", "profile", "objective", "education", "experience", "work experience",
@@ -13,7 +13,13 @@ const STANDARD_HEADERS = [
   "technical skills", "clinical skills", "clinical & technical skills",
   "research & technical skills", "languages", "volunteering", "leadership",
   "volunteering & leadership", "awards", "honors", "honors & awards",
-  "references", "additional information", "training", "memberships", "residency"
+  "references", "additional information", "training", "memberships", "residency",
+  // Standard Arabic section titles
+  "نبذة", "الملخص", "ملخص", "الخبرات", "الخبرة", "التعليم", "المؤهلات",
+  "المهارات", "المهارات التقنية", "المهارات السريرية", "المشاريع", "اللغات",
+  "التدريب", "الشهادات", "الدورات", "الأبحاث", "المنشورات", "المؤتمرات",
+  "التطوع", "القيادة", "الجوائز", "التكريم", "المراجع", "العضويات", "التراخيص",
+  "معلومات إضافية"
 ];
 
 export function getContactItems(profile = {}) {
@@ -46,7 +52,9 @@ function isArabicText(str) {
   return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(str || ""));
 }
 
-function detectCvDirection(data) {
+export function detectCvDirection(data) {
+  const explicit = data?.meta?.direction;
+  if (explicit === "rtl" || explicit === "ltr") return explicit;
   const sample = [
     data?.profile?.fullName,
     data?.profile?.headline,
@@ -85,14 +93,14 @@ export function renderCvPaperHtml(data) {
   const visibleSections = (data?.sections || []).filter((s) => s.visible !== false);
 
   const contactHtml = contactItems
-    .map((item) => {
-      if (item.href) {
-        const isMail = item.href.startsWith("mailto:");
-        return `<a href="${escapeHtml(item.href)}"${isMail ? "" : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(item.label)}</a>`;
-      }
-      return `<span>${escapeHtml(item.label)}</span>`;
+    .map((item, idx) => {
+      const inner = item.href
+        ? `<a href="${escapeHtml(item.href)}"${item.href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(item.label)}</a>`
+        : `<span>${escapeHtml(item.label)}</span>`;
+      if (idx === 0) return inner;
+      return `<span class="cv-doc-contact-pair"><span aria-hidden="true">${escapeHtml(sep)}</span>${inner}</span>`;
     })
-    .join(`<span aria-hidden="true">${escapeHtml(sep)}</span>`);
+    .join("");
 
   const summaryHeading = cvDir === "rtl" ? "نبذة مهنية" : "SUMMARY";
   const summaryHtml = summaryText
@@ -176,7 +184,8 @@ export function renderCvPaperHtml(data) {
     })
     .join("");
 
-  return `<article class="cv-paper ${fontClass} ${accentClass} ${densityClass} ${alignClass}" id="cv-paper" dir="${cvDir}">
+  const paperClass = meta.paperSize === "letter" ? "paper-letter" : "paper-a4";
+  return `<article class="cv-paper ${paperClass} ${fontClass} ${accentClass} ${densityClass} ${alignClass}" id="cv-paper" dir="${cvDir}">
     <header class="cv-doc-header">
       <h1 class="cv-doc-name" dir="auto">${escapeHtml(profile.fullName || (getLang() === "ar" ? "اسمك الكامل" : "Your Name"))}</h1>
       ${profile.headline ? `<div class="cv-doc-headline" dir="auto">${escapeHtml(profile.headline)}</div>` : ""}
@@ -214,7 +223,23 @@ export function analyzeCvAts(data) {
     checks.push({ status: "fail", text: t("check.contactFail") });
   }
 
-  // 2. Summary (15)
+  // 2. Location (10) — ATS filters often require a city, not just "Remote"
+  const rawLoc = String(p.location || "").trim();
+  const locStripped = rawLoc
+    .replace(/\b(remote|worldwide|global|anywhere|hybrid|onsite|on-site|fully|only|work from home|wfh|عن بُعد|عن بعد|حول العالم)\b/gi, "")
+    .replace(/[\s/|,()–—\-]+/g, "")
+    .trim();
+  if (rawLoc && locStripped.length >= 2) {
+    score += 10;
+    checks.push({ status: "pass", text: t("check.locationPass", { loc: rawLoc }) });
+  } else if (rawLoc) {
+    score += 4;
+    checks.push({ status: "warn", text: t("check.locationRemoteOnly") });
+  } else {
+    checks.push({ status: "fail", text: t("check.locationFail") });
+  }
+
+  // 3. Summary (15)
   if (summary.length >= 60 && summary.length <= 650) {
     score += 15;
     checks.push({ status: "pass", text: t("check.summaryPass") });
@@ -225,22 +250,22 @@ export function analyzeCvAts(data) {
     checks.push({ status: "fail", text: t("check.summaryFail") });
   }
 
-  // 3. Standard section headers (20)
+  // 4. Standard section headers (15)
   const recognized = visible.filter((s) =>
     STANDARD_HEADERS.some((h) => s.title.toLowerCase().includes(h))
   );
   if (visible.length > 0 && recognized.length === visible.length) {
-    score += 20;
+    score += 15;
     checks.push({ status: "pass", text: t("check.headersPass", { n: visible.length }) });
   } else if (recognized.length >= Math.max(1, Math.floor(visible.length * 0.6))) {
-    score += 14;
+    score += 10;
     checks.push({ status: "warn", text: t("check.headersWarn", { m: recognized.length, n: visible.length }) });
   } else {
-    score += 6;
+    score += 5;
     checks.push({ status: "warn", text: t("check.headersLow") });
   }
 
-  // 4. Bullets & content depth (20)
+  // 5. Bullets & content depth (20)
   let entryCount = 0;
   let bulletCount = 0;
   let placeholders = 0;
@@ -270,7 +295,7 @@ export function analyzeCvAts(data) {
     checks.push({ status: "fail", text: t("check.entriesFail") });
   }
 
-  // 5. No placeholder brackets left (10)
+  // 6. No placeholder brackets left (10)
   if (placeholders === 0 && !/\[.+?\]/.test(summary)) {
     score += 10;
     checks.push({ status: "pass", text: t("check.placeholdersPass") });
@@ -279,8 +304,8 @@ export function analyzeCvAts(data) {
     checks.push({ status: "warn", text: t("check.placeholdersWarn", { p: placeholders || 1 }) });
   }
 
-  // 6. Structural ATS guarantees (15)
-  score += 15;
+  // 7. Structural PDF guarantees (10)
+  score += 10;
   checks.push({ status: "pass", text: t("check.pdfPass") });
 
   return { score: Math.min(max, score), checks, hasArabic: hasArabicContent(data) };

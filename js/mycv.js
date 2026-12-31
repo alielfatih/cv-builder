@@ -4,9 +4,9 @@
  * - Default (/mycv/): always shows the published owner CV (data/data.json).
  * - Draft (/mycv/?source=draft): shows the visitor's own CV saved from /cv-editor/ or /cv-parser/.
  */
-import { fetchCanonicalData, loadLocalDraft, createBlankCvData } from "./store.js?v=5";
-import { renderCvPaperHtml } from "./cv-render.js?v=5";
-import { getLang } from "./i18n.js?v=5";
+import { fetchCanonicalData, loadLocalDraft, createBlankCvData } from "./store.js?v=8";
+import { renderCvPaperHtml } from "./cv-render.js?v=8";
+import { getLang } from "./i18n.js?v=8";
 
 function applyPrintPageSize(paperSize) {
   const existing = document.getElementById("pure-cv-page-rule");

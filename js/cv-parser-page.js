@@ -1,12 +1,12 @@
 /**
  * Client-Side PDF & Raw Text CV Parser Page Controller (/cv-parser/)
  */
-import { fetchCanonicalData, saveLocalDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=5";
-import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=5";
-import { generateAtsPdf, downloadAtsPdf } from "./pdf-engine.js?v=5";
-import { renderCvPaperHtml } from "./cv-render.js?v=5";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=5";
-import { t, onLanguageChange } from "./i18n.js?v=5";
+import { fetchCanonicalData, saveLocalDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=8";
+import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=8";
+import { generateAtsPdfAsync, downloadAtsPdf } from "./pdf-engine.js?v=8";
+import { renderCvPaperHtml } from "./cv-render.js?v=8";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=8";
+import { t, onLanguageChange } from "./i18n.js?v=8";
 
 let parsedResult = null;
 
@@ -83,8 +83,8 @@ function renderParsedResult(result, fileName = "input") {
     saveLocalDraft(parsedResult.data, "imported");
     window.location.href = "../cv/?source=draft";
   });
-  document.getElementById("reexport-pdf-btn")?.addEventListener("click", () => {
-    const res = downloadAtsPdf(parsedResult.data);
+  document.getElementById("reexport-pdf-btn")?.addEventListener("click", async () => {
+    const res = await downloadAtsPdf(parsedResult.data);
     showToast(`Downloaded ${res.filename}`, "success");
   });
   document.getElementById("download-parsed-json-btn")?.addEventListener("click", () => {
@@ -181,7 +181,7 @@ function init() {
   document.getElementById("test-roundtrip-btn")?.addEventListener("click", async () => {
     try {
       const data = await fetchCanonicalData();
-      const pdf = generateAtsPdf(data);
+      const pdf = await generateAtsPdfAsync(data);
       const res = await parsePdfBuffer(pdf.bytes.buffer);
       renderParsedResult(res, "Example CV");
       showToast(`Example CV imported (${pdf.pageCount} page${pdf.pageCount > 1 ? "s" : ""}) — ready to edit!`, "success");

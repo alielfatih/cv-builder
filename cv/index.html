@@ -24,9 +24,9 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="../css/tokens.css?v=5" />
-    <link rel="stylesheet" href="../css/base.css?v=5" />
-    <link rel="stylesheet" href="../css/cv.css?v=5" />
+    <link rel="stylesheet" href="../css/tokens.css?v=8" />
+    <link rel="stylesheet" href="../css/base.css?v=8" />
+    <link rel="stylesheet" href="../css/cv.css?v=9" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip.cv">Skip to CV preview</a>
@@ -124,6 +124,14 @@
                 </select>
               </div>
               <div class="field">
+                <label for="direction-select" data-i18n="cv.direction">Text Direction</label>
+                <select id="direction-select" class="select">
+                  <option value="auto" data-i18n="cv.dirAuto">Auto-detect (from content)</option>
+                  <option value="ltr" data-i18n="cv.dirLtr">Left-to-Right (English)</option>
+                  <option value="rtl" data-i18n="cv.dirRtl">Right-to-Left (Arabic)</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="align-select" data-i18n="cv.headerAlign">Header Alignment</label>
                 <select id="align-select" class="select">
                   <option value="left" data-i18n="cv.alignLeft">Left-aligned (Classic)</option>
@@ -165,6 +173,6 @@
       </div>
     </main>
 
-    <script type="module" src="../js/cv-viewer.js?v=5"></script>
+    <script type="module" src="../js/cv-viewer.js?v=8"></script>
   </body>
 </html>

@@ -36,7 +36,7 @@ Go to **Import CV** and choose one of three options:
 - **Drop another text-based PDF or paste text** from Word, Google Docs, or LinkedIn: the app organizes your text into sections automatically so you can review and finish editing.
 - **Try with Example CV**: test how importing works using a built-in example.
 
-> **Tip for Arabic CVs:** To make sure Arabic letters connect properly, click **Print** and choose **Save as PDF**. The direct **Download PDF** button works best for English CVs.
+> **Arabic & RTL CVs:** Start with the **Arabic / RTL CV** template (or set **Text Direction** to **Right-to-Left (Arabic)** under **Design & Layout**). Clicking **Download PDF** embeds connected Arabic fonts directly with full right-to-left layout, selectable text, and exact backup metadata so you can re-import and edit anytime.
 
 ## Hosting Your Own Copy (Optional)
 

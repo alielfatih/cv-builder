@@ -21,12 +21,12 @@ import {
   loadNamedDraft,
   deleteNamedDraft,
   renameNamedDraft
-} from "./store.js?v=5";
-import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=5";
-import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=5";
-import { downloadAtsPdf } from "./pdf-engine.js?v=5";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=5";
-import { t, onLanguageChange } from "./i18n.js?v=5";
+} from "./store.js?v=8";
+import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=8";
+import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=8";
+import { downloadAtsPdf } from "./pdf-engine.js?v=8";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=8";
+import { t, onLanguageChange } from "./i18n.js?v=8";
 
 let state = null;
 let history = null;
@@ -98,6 +98,7 @@ function syncProfileInputs() {
   setVal("f-paperSize", m.paperSize || "a4");
   setVal("f-cvFont", m.cvFont || "sans");
   setVal("f-density", m.density || "standard");
+  setVal("f-direction", m.direction || "auto");
   setVal("f-headerAlign", m.headerAlign || "left");
   setVal("f-contactSep", m.contactSep || "•");
   const pg = document.getElementById("f-showPageNumbers");
@@ -505,6 +506,7 @@ function initProfileBindings() {
   bindMeta("f-paperSize", "paperSize");
   bindMeta("f-cvFont", "cvFont");
   bindMeta("f-density", "density");
+  bindMeta("f-direction", "direction");
   bindMeta("f-headerAlign", "headerAlign");
   bindMeta("f-contactSep", "contactSep");
   bindMeta("f-showPageNumbers", "showPageNumbers", true);
@@ -671,9 +673,9 @@ async function init() {
     exportJsonDownload(state, "cv-backup.json");
     showToast("Backup file saved", "success");
   });
-  document.getElementById("export-pdf-btn")?.addEventListener("click", () => {
+  document.getElementById("export-pdf-btn")?.addEventListener("click", async () => {
     try {
-      const res = downloadAtsPdf(state);
+      const res = await downloadAtsPdf(state);
       showToast(`Downloaded ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""})`, "success");
     } catch (err) {
       showToast(`Couldn't create PDF: ${err.message}`, "error");

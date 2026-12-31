@@ -3,6 +3,64 @@
    Light ("Surgical Porcelain") default + Dark ("Diagnostic Slate") theme
    ========================================================================== */
 
+/* Bundled open-source fonts (Apache 2.0 / SIL OFL) shared 1:1 with PDF export */
+@font-face {
+  font-family: "CVSans";
+  src: url("../assets/fonts/CVSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVSans";
+  src: url("../assets/fonts/CVSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVSans";
+  src: url("../assets/fonts/CVSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVSerif";
+  src: url("../assets/fonts/CVSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVSerif";
+  src: url("../assets/fonts/CVSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVSerif";
+  src: url("../assets/fonts/CVSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVArabic";
+  src: url("../assets/fonts/CVArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CVArabic";
+  src: url("../assets/fonts/CVArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
@@ -10,8 +68,8 @@
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-cv-sans: "Inter", Arial, Helvetica, sans-serif;
-  --font-cv-serif: Georgia, "Times New Roman", serif;
+  --font-cv-sans: "CVSans", Arial, Helvetica, sans-serif;
+  --font-cv-serif: "CVSerif", "Times New Roman", Times, serif;
 
   /* Palette — Light Mode */
   --bg: #f6f9fb;

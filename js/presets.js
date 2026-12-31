@@ -541,6 +541,95 @@ export const CV_PRESETS = [
     }
   },
   {
+    id: "arabic-cv",
+    name: "Arabic / RTL CV",
+    tag: "Arabic",
+    description: "Ready-to-edit Arabic CV with full right-to-left layout and direct Arabic PDF download.",
+    build(currentData) {
+      const p = currentData?.profile || {};
+      return {
+        meta: { ...(currentData?.meta || {}), presetId: "arabic-cv", direction: "rtl", updatedAt: new Date().toISOString().slice(0, 10) },
+        profile: {
+          ...p,
+          fullName: p.fullName && /[\u0600-\u06FF]/.test(p.fullName) ? p.fullName : "أحمد المنصور",
+          headline: "مطور برمجيات وتطبيقات ويب",
+          location: p.location && /[\u0600-\u06FF]/.test(p.location) ? p.location : "القاهرة، مصر (عمل عن بُعد)",
+          cvSummary: "مطور برمجيات ذو خبرة في بناء تطبيقات الويب باستخدام Python وDjango وJavaScript. أركز على كتابة شيفرة نظيفة وسهلة الصيانة وتصميم واجهات واضحة تخدم المستخدم العربي بكفاءة عالية."
+        },
+        sections: [
+          {
+            id: uid("sec"),
+            type: "entries",
+            title: "الخبرات العملية",
+            category: "experience",
+            visible: true,
+            entries: [
+              {
+                id: uid("exp"),
+                title: "مطور برمجيات",
+                organization: "مختبر التقنية المفتوحة",
+                location: "عن بُعد",
+                startDate: "يناير 2024",
+                endDate: "الآن",
+                subtitle: "دوام كامل",
+                url: "",
+                bullets: [
+                  "تطوير واجهات برمجية باستخدام Python وDjango لخدمة أكثر من 5,000 مستخدم شهرياً.",
+                  "تحسين سرعة تحميل الصفحات بنسبة 40% عبر تبسيط البنية وتقليل الاعتماديات الخارجية."
+                ],
+                tags: ["Python", "Django", "REST API"]
+              }
+            ]
+          },
+          {
+            id: uid("sec"),
+            type: "entries",
+            title: "التعليم",
+            category: "education",
+            visible: true,
+            entries: [
+              {
+                id: uid("edu"),
+                title: "بكالوريوس علوم الحاسوب",
+                organization: "الجامعة الحكومية",
+                location: "القاهرة، مصر",
+                startDate: "2020",
+                endDate: "2024",
+                subtitle: "تقدير امتياز",
+                url: "",
+                bullets: [
+                  "دراسة هياكل البيانات، الخوارزميات، قواعد البيانات، وتصميم تفاعل الإنسان مع الحاسوب."
+                ],
+                tags: []
+              }
+            ]
+          },
+          {
+            id: uid("sec"),
+            type: "skills",
+            title: "المهارات التقنية",
+            category: "skills",
+            visible: true,
+            entries: [
+              { id: uid("sk"), title: "تطوير الخلفية", items: ["Python", "Django", "Flask", "SQL"] },
+              { id: uid("sk"), title: "تطوير الواجهات", items: ["JavaScript", "HTML5", "CSS3", "Git"] }
+            ]
+          },
+          {
+            id: uid("sec"),
+            type: "skills",
+            title: "اللغات",
+            category: "languages",
+            visible: true,
+            entries: [
+              { id: uid("lang"), title: "مستوى الإتقان", items: ["العربية (اللغة الأم)", "الإنجليزية (طلاقة)"] }
+            ]
+          }
+        ]
+      };
+    }
+  },
+  {
     id: "blank-cv",
     name: "Simple Blank CV",
     tag: "Flexible",

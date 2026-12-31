@@ -9,8 +9,8 @@
  * 3. Plain Text Paste Mode: Parses raw CV text directly into structured JSON.
  */
 
-import { normalizeCvData } from "./store.js?v=5";
-import { uid } from "./presets.js?v=5";
+import { normalizeCvData } from "./store.js?v=8";
+import { uid } from "./presets.js?v=8";
 
 function bytesToLatin1(bytes) {
   let out = "";
@@ -194,7 +194,7 @@ async function extractTextLinesFromPdfBytes(bytes) {
 
   while ((match = objStreamRe.exec(latin1)) !== null) {
     const dict = match[1];
-    if (/\/Type\s*\/EmbeddedFile/i.test(dict)) continue;
+    if (/\/Type\s*\/EmbeddedFile/i.test(dict) || /\/Length1\b/i.test(dict)) continue;
     const start = match.index + match[0].length;
     const endMarker = latin1.indexOf("endstream", start);
     if (endMarker === -1) continue;

@@ -24,9 +24,9 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="../css/tokens.css?v=5" />
-    <link rel="stylesheet" href="../css/base.css?v=5" />
-    <link rel="stylesheet" href="../css/cv.css?v=5" />
+    <link rel="stylesheet" href="../css/tokens.css?v=8" />
+    <link rel="stylesheet" href="../css/base.css?v=8" />
+    <link rel="stylesheet" href="../css/cv.css?v=9" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip.editor">Skip to CV editor</a>
@@ -121,7 +121,7 @@
                 </div>
                 <div class="field">
                   <label for="f-location" data-i18n="editor.location">Location</label>
-                  <input id="f-location" class="input" type="text" dir="auto" data-profile="location" />
+                  <input id="f-location" class="input" type="text" dir="auto" data-profile="location" placeholder="e.g. London, UK (Remote)" />
                 </div>
                 <div class="field">
                   <label for="f-website" data-i18n="editor.website">Personal Website</label>
@@ -179,6 +179,14 @@
                     <option value="compact" data-i18n="cv.densityCompact">Compact (fits more on a page)</option>
                     <option value="standard" data-i18n="cv.densityStandard">Balanced (recommended)</option>
                     <option value="spacious" data-i18n="cv.densitySpacious">Relaxed (extra room)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-direction" data-i18n="cv.direction">Text Direction</label>
+                  <select id="f-direction" class="select">
+                    <option value="auto" data-i18n="cv.dirAuto">Auto-detect (from content)</option>
+                    <option value="ltr" data-i18n="cv.dirLtr">Left-to-Right (English)</option>
+                    <option value="rtl" data-i18n="cv.dirRtl">Right-to-Left (Arabic)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -294,6 +302,6 @@
       </div>
     </div>
 
-    <script type="module" src="../js/cv-editor.js?v=5"></script>
+    <script type="module" src="../js/cv-editor.js?v=8"></script>
   </body>
 </html>

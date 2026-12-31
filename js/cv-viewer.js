@@ -4,12 +4,12 @@
  * - Draft (?source=draft): shows the user's active CV draft saved locally
  * - Fixes empty draft switch button bug & wires ATS-safe styling controls
  */
-import { fetchCanonicalData, loadLocalDraft, saveLocalDraft, clearLocalDraft, exportJsonDownload, getDataSource } from "./store.js?v=5";
-import { CV_PRESETS } from "./presets.js?v=5";
-import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=5";
-import { downloadAtsPdf } from "./pdf-engine.js?v=5";
-import { initThemeAndNav, escapeHtml, copyToClipboard, showToast } from "./theme.js?v=5";
-import { t, onLanguageChange } from "./i18n.js?v=5";
+import { fetchCanonicalData, loadLocalDraft, saveLocalDraft, clearLocalDraft, exportJsonDownload, getDataSource } from "./store.js?v=8";
+import { CV_PRESETS } from "./presets.js?v=8";
+import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=8";
+import { downloadAtsPdf } from "./pdf-engine.js?v=8";
+import { initThemeAndNav, escapeHtml, copyToClipboard, showToast } from "./theme.js?v=8";
+import { t, onLanguageChange } from "./i18n.js?v=8";
 
 let state = null;
 let mode = "owner"; // "owner" | "draft" | "imported"
@@ -31,6 +31,7 @@ function syncMetaControls() {
   setVal("paper-size-select", m.paperSize || "a4");
   setVal("font-style-select", m.cvFont || "sans");
   setVal("density-select", m.density || "standard");
+  setVal("direction-select", m.direction || "auto");
   setVal("align-select", m.headerAlign || "left");
   setVal("accent-select", m.accentColor || "teal");
   setVal("sep-select", m.contactSep || "•");
@@ -177,15 +178,16 @@ async function init() {
   document.getElementById("paper-size-select")?.addEventListener("change", (e) => updateMetaField("paperSize", e.target.value));
   document.getElementById("font-style-select")?.addEventListener("change", (e) => updateMetaField("cvFont", e.target.value));
   document.getElementById("density-select")?.addEventListener("change", (e) => updateMetaField("density", e.target.value));
+  document.getElementById("direction-select")?.addEventListener("change", (e) => updateMetaField("direction", e.target.value));
   document.getElementById("align-select")?.addEventListener("change", (e) => updateMetaField("headerAlign", e.target.value));
   document.getElementById("accent-select")?.addEventListener("change", (e) => updateMetaField("accentColor", e.target.value));
   document.getElementById("sep-select")?.addEventListener("change", (e) => updateMetaField("contactSep", e.target.value));
   document.getElementById("page-nums-toggle")?.addEventListener("change", (e) => updateMetaField("showPageNumbers", e.target.checked));
 
-  document.getElementById("download-pdf-btn")?.addEventListener("click", () => {
+  document.getElementById("download-pdf-btn")?.addEventListener("click", async () => {
     if (!state) return;
     try {
-      const res = downloadAtsPdf(state);
+      const res = await downloadAtsPdf(state);
       showToast(`Downloaded ${res.filename} (${res.pageCount} page${res.pageCount > 1 ? "s" : ""})`, "success");
     } catch (err) {
       console.error(err);

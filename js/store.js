@@ -42,6 +42,7 @@ export function normalizeCvData(raw) {
     accentColor: ACCENT_COLORS[m.accentColor] ? m.accentColor : "teal",
     density: ["compact", "standard", "spacious"].includes(m.density) ? m.density : "standard",
     headerAlign: m.headerAlign === "center" ? "center" : "left",
+    direction: ["auto", "ltr", "rtl"].includes(m.direction) ? m.direction : "auto",
     contactSep: ["•", "|", "–"].includes(m.contactSep) ? m.contactSep : "•",
     showPageNumbers: Boolean(m.showPageNumbers),
     ...m
@@ -49,6 +50,7 @@ export function normalizeCvData(raw) {
   data.meta.accentColor = ACCENT_COLORS[data.meta.accentColor] ? data.meta.accentColor : "teal";
   data.meta.density = ["compact", "standard", "spacious"].includes(data.meta.density) ? data.meta.density : "standard";
   data.meta.headerAlign = data.meta.headerAlign === "center" ? "center" : "left";
+  data.meta.direction = ["auto", "ltr", "rtl"].includes(data.meta.direction) ? data.meta.direction : "auto";
   data.meta.contactSep = ["•", "|", "–"].includes(data.meta.contactSep) ? data.meta.contactSep : "•";
   data.meta.showPageNumbers = Boolean(data.meta.showPageNumbers);
 
@@ -137,6 +139,7 @@ export function createBlankCvData() {
       accentColor: "teal",
       density: "standard",
       headerAlign: "left",
+      direction: "auto",
       contactSep: "•",
       showPageNumbers: false
     },

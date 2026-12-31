@@ -3,7 +3,7 @@
  * copy-to-clipboard, and mobile navigation menu.
  */
 
-import { initLanguage } from "./i18n.js?v=5";
+import { initLanguage } from "./i18n.js?v=8";
 
 const THEME_KEY = "ae_theme_pref";
 
