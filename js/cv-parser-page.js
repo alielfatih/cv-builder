@@ -1,12 +1,12 @@
 /**
  * Client-Side PDF & Raw Text CV Parser Page Controller (/cv-parser/)
  */
-import { fetchCanonicalData, saveLocalDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=8";
-import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=8";
-import { generateAtsPdfAsync, downloadAtsPdf } from "./pdf-engine.js?v=8";
-import { renderCvPaperHtml } from "./cv-render.js?v=8";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=8";
-import { t, onLanguageChange } from "./i18n.js?v=8";
+import { fetchCanonicalData, openAsNewDraft, exportJsonDownload, normalizeCvData } from "./store.js?v=9";
+import { parsePdfBuffer, parseTextOrJson } from "./pdf-parser.js?v=9";
+import { generateAtsPdfAsync, downloadAtsPdf } from "./pdf-engine.js?v=9";
+import { renderCvPaperHtml } from "./cv-render.js?v=9";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=9";
+import { t, onLanguageChange } from "./i18n.js?v=9";
 
 let parsedResult = null;
 
@@ -76,11 +76,19 @@ function renderParsedResult(result, fileName = "input") {
   `;
 
   document.getElementById("save-open-editor-btn")?.addEventListener("click", () => {
-    saveLocalDraft(parsedResult.data, "imported");
+    const name = `Imported: ${parsedResult.data.profile?.fullName || "CV"}`;
+    if (!openAsNewDraft(name, parsedResult.data, "imported")) {
+      showToast("Not imported: browser storage is full or blocked", "error");
+      return;
+    }
     window.location.href = "../cv-editor/";
   });
   document.getElementById("save-open-viewer-btn")?.addEventListener("click", () => {
-    saveLocalDraft(parsedResult.data, "imported");
+    const name = `Imported: ${parsedResult.data.profile?.fullName || "CV"}`;
+    if (!openAsNewDraft(name, parsedResult.data, "imported")) {
+      showToast("Not imported: browser storage is full or blocked", "error");
+      return;
+    }
     window.location.href = "../cv/?source=draft";
   });
   document.getElementById("reexport-pdf-btn")?.addEventListener("click", async () => {

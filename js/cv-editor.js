@@ -18,15 +18,16 @@ import {
   listSavedDrafts,
   getActiveDraftId,
   saveNamedDraft,
+  openAsNewDraft,
   loadNamedDraft,
   deleteNamedDraft,
   renameNamedDraft
-} from "./store.js?v=8";
-import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=8";
-import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=8";
-import { downloadAtsPdf } from "./pdf-engine.js?v=8";
-import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=8";
-import { t, onLanguageChange } from "./i18n.js?v=8";
+} from "./store.js?v=9";
+import { CV_PRESETS, SECTION_TEMPLATES, ATS_STANDARD_TITLE_SUGGESTIONS, createSectionFromTemplate, uid } from "./presets.js?v=9";
+import { renderCvPaperHtml, analyzeCvAts } from "./cv-render.js?v=9";
+import { downloadAtsPdf } from "./pdf-engine.js?v=9";
+import { initThemeAndNav, escapeHtml, showToast } from "./theme.js?v=9";
+import { t, onLanguageChange } from "./i18n.js?v=9";
 
 let state = null;
 let history = null;
@@ -54,6 +55,22 @@ function commit({ rerenderSections = false, pushHist = true } = {}) {
       statusEl.textContent = t("editor.savedAt", { time });
     }
   }, 180);
+}
+
+// Save pending edits to the current version, then open `data` as a new one
+function replaceWithNewDraft(name, data) {
+  clearTimeout(saveTimer);
+  if (!isFreshBlank) saveLocalDraft(state, "local");
+  const saved = openAsNewDraft(name, data);
+  if (!saved) {
+    showToast("Nothing changed: browser storage is full or blocked", "error");
+    return false;
+  }
+  state = saved;
+  syncProfileInputs();
+  commit({ rerenderSections: true });
+  renderDraftBar();
+  return true;
 }
 
 function updateUndoRedoButtons() {
@@ -588,9 +605,8 @@ function renderPresetsGrid() {
       const preset = CV_PRESETS.find((p) => p.id === btn.getAttribute("data-preset"));
       if (!preset) return;
       const next = preset.build(state);
-      state = { ...state, ...next };
-      syncProfileInputs();
-      commit({ rerenderSections: true });
+      const label = t(`preset.${preset.id}.name`);
+      if (!replaceWithNewDraft(`Template: ${label}`, { ...state, ...next })) return;
       modal.classList.remove("is-open");
       showToast(`Template "${t(`preset.${preset.id}.name`)}" applied`, "success");
     });
@@ -684,9 +700,7 @@ async function init() {
 
   document.getElementById("load-sample-btn")?.addEventListener("click", async () => {
     try {
-      state = await fetchCanonicalData();
-      syncProfileInputs();
-      commit({ rerenderSections: true });
+      if (!replaceWithNewDraft("Example CV", await fetchCanonicalData())) return;
       showToast("Example CV loaded", "success");
     } catch {
       showToast("Couldn't load the example CV", "error");

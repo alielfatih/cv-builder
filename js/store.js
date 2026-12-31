@@ -234,14 +234,33 @@ export function saveNamedDraft(name, data) {
   const record = { id, name: label, updatedAt: new Date().toISOString(), data: normalized };
   drafts.unshift(record);
   try {
-    localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts.slice(0, 15)));
+    localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
     setActiveDraftId(id);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
     localStorage.setItem(META_KEY, "local");
   } catch (err) {
     console.warn("Failed to save named draft:", err);
+    return null;
   }
   return record;
+}
+
+function hasContent(data) {
+  return Boolean(data && (data.profile?.fullName || data.profile?.cvSummary || data.profile?.summary || data.sections?.length));
+}
+
+/**
+ * Open `data` as a NEW version, never overwriting existing work.
+ * Returns the saved data, or null if storage failed (nothing was replaced).
+ */
+export function openAsNewDraft(name, data, source = "local") {
+  const current = loadLocalDraft();
+  const isNamed = listSavedDrafts().some((d) => d.id === getActiveDraftId());
+  // Work that was never saved as a version would otherwise be lost
+  if (!isNamed && hasContent(current) && !saveNamedDraft("Previous CV", current)) return null;
+  const record = saveNamedDraft(name, data);
+  if (!record) return null;
+  return saveLocalDraft(record.data, source);
 }
 
 export function loadNamedDraft(id) {
